@@ -1,0 +1,60 @@
+{
+  "FormOfPayment": [
+    {
+      "@type": "FormOfPaymentPaymentCard",
+      "PaymentCard": {
+        "@type": "PaymentCardDetail",
+        "expireDate": "0828",
+        "CardType": "Credit",
+        "CardCode": "VI",
+        "CardHolderName": "Frank Sinatra",
+        "CardNumber": {
+          "@type": "CardNumber",
+          "PlainText": "4444333322221111"
+        },
+        "SeriesCode": {
+          "@type": "SeriesCode",
+          "PlainText": "123"
+        },
+        "PersonName": {
+          "@type": "PersonNameDetail",
+          "Given": "Bill",
+          "Surname": "Thisguy"
+        },
+        "Address": {
+          "@type": "AddressDetail",
+          "Number": {
+            "value": "125"
+          },
+          "Street": "Billing Address Street",
+          "AddressLine": [
+            "125 Billing Address Street"
+          ],
+          "City": "Claremont",
+          "County": "Los Angeles",
+          "StateProv": {
+            "value": "CA"
+          },
+          "Country": {
+            "value": "US"
+          },
+          "PostalCode": "91711-3323"
+        },
+        "Telephone": [
+          {
+            "@type": "TelephoneDetail",
+            "countryAccessCode": "1",
+            "areaCityCode": "909",
+            "phoneNumber": "1231234",
+            "cityCode": "DEN"
+          }
+        ],
+        "Email": [
+          {
+            "value": "smith@example.com"
+          }
+        ]
+      }
+    }
+  ]
+}

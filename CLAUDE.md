@@ -28,7 +28,7 @@ Only implement the bare minimum backend code that is needed for the tests.  Ther
 
 ## Starting Point
 
-The credentials needed to authenticate and receive a token are contained in the .env file.  Each time the tests run there may be a different value for 'XAUTH_TRAVELPORT_ACCESSGROUP_1G' to reflect our Trial configuration.
+The credentials needed to authenticate and receive a token are contained in the .env file.  Each time the tests run there may be a different value for 'XAUTH_TRAVELPORT_ACCESSGROUP_1G' to reflect our Trial configuration.  The pre-production base url is also contained in the .env file.
 
 ## Coding standards
 
