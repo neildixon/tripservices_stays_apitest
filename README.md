@@ -1,0 +1,81 @@
+# Travelport TripServices Stays API Test Suite
+
+## Overview
+
+This project is an integration test suite for the Travelport TripServices Stays API (v11, pre-production). It validates all Stays endpoints required before building a hotel booking platform: authentication, hotel search and details, availability, rules, and reservations.
+
+The suite uses a minimal Express.js app as a local proxy to the Travelport API. Tests call the local Express routes, which forward requests to `api.pp.travelport.net`. Credentials are read from a `.env` file at startup. A shared `tests/state.json` file carries identifiers (property key, offer ID, reservation PNR) between test suites so they run in a defined sequence.
+
+All live reservations created during a test run are cancelled automatically in the afterAll cleanup.
+
+### Test coverage
+
+| Suite | File | Tests |
+|---|---|---|
+| Authentication | `tests/auth.test.js` | Token fetch, token caching |
+| Hotel Search and Details | `tests/search.test.js` | Search by location, search by property, hotel details, pagination |
+| Hotel Availability | `tests/availability.test.js` | Availability query, pagination |
+| Hotel Rules | `tests/rules.test.js` | Rules via reference payload, rules via full payload |
+| Hotel Reservations | `tests/reservations.test.js` | Create (reference + full payload), retrieve, modify, cancel, create passive, add passive, modify passive |
+
+## Testing tools
+
+- **Jest** — test runner, assertions, and lifecycle hooks (`beforeAll`, `afterAll`). Tests run sequentially with `--runInBand` to preserve state across suites.
+- **supertest** — makes HTTP requests against the Express app in-process without binding a network port.
+- **Express.js** — thin proxy layer; each route forwards requests to the Travelport API with the required authentication headers.
+- **axios** — HTTP client used by the proxy layer and for the OAuth2 token fetch.
+
+## Prerequisites
+
+- Docker and Docker Compose installed
+- A `.env` file in the project root containing valid Travelport TripServices credentials:
+
+```
+BASE_URL=https://api.pp.travelport.net/11
+AUTH_URL=https://auth.pp.travelport.net/oauth/token
+GRANT_TYPE=password
+TP_USERNAME=<your_username>
+TP_PASSWORD="<your_password>"
+CLIENT_ID=<your_client_id>
+CLIENT_SECRET=<your_client_secret>
+XAUTH_TRAVELPORT_ACCESSGROUP_1G=<your_access_group_uuid>
+```
+- Node.js installed locally (for running tests outside Docker)
+
+## Running the tests
+
+### 1. Start the Docker container
+
+```sh
+./scripts/start.sh
+```
+
+This builds the image and starts the container in detached mode. The Express app runs on port 3000.
+
+### 2. Run the full test suite
+
+Tests run locally against the Express app inside Docker. From the project root:
+
+```sh
+npm test
+```
+
+This runs all five test suites in sequence. Each suite depends on state written by the previous one, so the order matters. Results are printed to the terminal.
+
+To run the authentication suite in isolation:
+
+```sh
+npm run test:auth
+```
+
+### 3. Stop the Docker container
+
+```sh
+./scripts/stop.sh
+```
+
+## Notes
+
+- Tests time out after 30 seconds per test. The Travelport pre-production environment can be slow under load; re-running the suite usually resolves transient timeouts.
+- Passive reservation tests (create passive, add passive) are constrained by the trial account: the Travelport GDS validates hotel confirmation numbers against real supplier records, so synthetic values are rejected. These tests verify the endpoint is reachable and accept the known error code (13011) as a pass condition.
+- The `.env` variable `XAUTH_TRAVELPORT_ACCESSGROUP_1G` may change between sessions on the trial configuration. Update it before running the suite if authentication errors occur.

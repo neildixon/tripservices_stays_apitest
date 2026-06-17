@@ -9,8 +9,9 @@ async function apiRequest(method, path, data) {
     url: `${process.env.BASE_URL}${path}`,
     headers: {
       Authorization: `Bearer ${token}`,
-      'XAUTH-Travelport-Accessgroup': process.env.XAUTH_TRAVELPORT_ACCESSGROUP_1G,
+      'XAUTH_TRAVELPORT_ACCESSGROUP': process.env.XAUTH_TRAVELPORT_ACCESSGROUP_1G,
       'Content-Type': 'application/json',
+      'Accept-Encoding': 'gzip, deflate',
     },
     data,
   });

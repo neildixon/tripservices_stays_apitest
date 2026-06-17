@@ -1,0 +1,290 @@
+{
+  "chainCode": "UP",
+  "propertyCode": "B8247",
+  "paginationId": "30b6dafa-89d4-4ce0-b6da-fa89d4ace0c2",
+  "offerId": "9dd38e82-b6d3-46ca-98d6-0e8c503bcd2b:86723f3a811f0479a959ed1e12508cea",
+  "offer": {
+    "@type": "CatalogOfferingHospitality",
+    "id": "9dd38e82-b6d3-46ca-98d6-0e8c503bcd2b:86723f3a811f0479a959ed1e12508cea",
+    "Identifier": {
+      "value": "9dd38e82-b6d3-46ca-98d6-0e8c503bcd2b:86723f3a811f0479a959ed1e12508cea",
+      "authority": "TVPT"
+    },
+    "ProductOptions": [
+      {
+        "@type": "ProductOptions",
+        "Product": [
+          {
+            "@type": "ProductHospitalityOffer",
+            "Quantity": 9,
+            "propertyDatesRef": "56b29a1b-a8fc-4f15-91e1-b228f73b7ad9",
+            "bookingCode": "A00A0K",
+            "RoomType": {
+              "@type": "RoomType",
+              "RoomCharacteristics": {
+                "@type": "RoomCharacteristics",
+                "typeCode": "82",
+                "smokingAllowed": "No",
+                "wifiIncluded": "No",
+                "BedConfiguration": [
+                  {
+                    "quantity": 1,
+                    "bedType": "Queen Bed(s)",
+                    "size": "160 cm X 200 cm"
+                  }
+                ],
+                "accessibleRoom": "No"
+              },
+              "Description": {
+                "value": "1 Queen Bed Mini Fridge-Nespresso-WiFi Available 43 Inch HD TV-Bathrobes-Slippers"
+              },
+              "RoomAmenity": [
+                {
+                  "@type": "RoomAmenity",
+                  "description": "FRIDGE",
+                  "includedInd": true,
+                  "code": "88"
+                },
+                {
+                  "@type": "RoomAmenity",
+                  "description": "BATHROBES",
+                  "includedInd": true,
+                  "code": "10"
+                },
+                {
+                  "@type": "RoomAmenity",
+                  "description": "NESPRESSO",
+                  "includedInd": true,
+                  "code": "19"
+                },
+                {
+                  "@type": "RoomAmenity",
+                  "description": "HD TV",
+                  "includedInd": true,
+                  "code": "246"
+                },
+                {
+                  "@type": "RoomAmenity",
+                  "description": "MINI FRIDGE",
+                  "includedInd": true,
+                  "code": "164"
+                },
+                {
+                  "@type": "RoomAmenity",
+                  "description": "SLIPPERS",
+                  "includedInd": true,
+                  "code": "228"
+                },
+                {
+                  "@type": "RoomAmenity",
+                  "description": "BATH",
+                  "includedInd": true,
+                  "code": "85"
+                }
+              ]
+            }
+          }
+        ]
+      }
+    ],
+    "Price": {
+      "@type": "PriceDetail",
+      "CurrencyCode": {
+        "value": "USD"
+      },
+      "Base": 987.84,
+      "TotalTaxes": 152.81,
+      "TotalFees": 0,
+      "TotalPrice": 1140.65,
+      "PriceBreakdown": [
+        {
+          "@type": "PriceBreakdownHospitality",
+          "roomPricingType": "Per night",
+          "NightlyRate": [
+            {
+              "@type": "NightlyRate",
+              "startDate": "2026-07-15",
+              "nights": 1,
+              "Amount": {
+                "@type": "Amount",
+                "CurrencyCode": {
+                  "value": "USD"
+                },
+                "Base": 400.82,
+                "Taxes": {
+                  "@type": "TaxesDetail",
+                  "TotalTaxes": 62,
+                  "Tax": [
+                    {
+                      "value": 62,
+                      "currencyCode": "USD",
+                      "taxCode": "25",
+                      "purpose": "Standard",
+                      "description": "Standard",
+                      "includedInBase": "No"
+                    }
+                  ]
+                },
+                "Total": 462.82
+              }
+            },
+            {
+              "@type": "NightlyRate",
+              "startDate": "2026-07-16",
+              "nights": 1,
+              "Amount": {
+                "@type": "Amount",
+                "CurrencyCode": {
+                  "value": "USD"
+                },
+                "Base": 587.02,
+                "Taxes": {
+                  "@type": "TaxesDetail",
+                  "TotalTaxes": 90.81,
+                  "Tax": [
+                    {
+                      "value": 90.81,
+                      "currencyCode": "USD",
+                      "taxCode": "25",
+                      "purpose": "Standard",
+                      "description": "Standard",
+                      "includedInBase": "No"
+                    }
+                  ]
+                },
+                "Total": 677.83
+              }
+            }
+          ],
+          "AverageNightlyRate": [
+            {
+              "value": 493.92,
+              "code": "USD"
+            }
+          ],
+          "AmenitySurcharges": {
+            "@type": "AmenitySurchargesDetail",
+            "Surcharge": [
+              {
+                "value": 0,
+                "currencyCode": "USD",
+                "description": "Crib Surcharge"
+              },
+              {
+                "value": 0,
+                "currencyCode": "USD",
+                "description": "Rollaway Surcharge"
+              }
+            ]
+          },
+          "priceChangesDuringStayInd": true
+        },
+        {
+          "@type": "PriceBreakdownHospitality",
+          "Amount": {
+            "@type": "Amount",
+            "CurrencyCode": {
+              "value": "USD"
+            },
+            "Base": 987.84,
+            "Taxes": {
+              "@type": "TaxesDetail",
+              "TotalTaxes": 152.81,
+              "Tax": [
+                {
+                  "value": 152.81,
+                  "currencyCode": "USD",
+                  "taxCode": "25",
+                  "purpose": "Standard",
+                  "description": "Standard",
+                  "includedInBase": "No"
+                }
+              ]
+            },
+            "Fees": {
+              "@type": "FeesDetail",
+              "TotalFees": 0
+            },
+            "Total": 1140.65
+          },
+          "Commission": {
+            "@type": "CommissionPercent",
+            "application": "Commissionable",
+            "Percent": 10
+          },
+          "roomPricingType": "Per stay",
+          "Description": "Semi-Flex Stricter Than Standard Cxl Policy. See Terms And Conditions For Cxl Policy."
+        }
+      ]
+    },
+    "TermsAndConditions": {
+      "@type": "TermsAndConditionsHospitality",
+      "Guarantee": [
+        {
+          "@type": "Guarantee",
+          "code": "CCG",
+          "guaranteeType": "GuaranteeRequired"
+        }
+      ],
+      "CancelPenalty": [
+        {
+          "@type": "CancelPenalty",
+          "Description": "Cancellations are free if made before Jul 09, 2026, 23:59 local hotel time.",
+          "Deadline": {
+            "@type": "Deadline",
+            "SpecificDate": {
+              "start": "2026-06-17",
+              "end": "2026-07-09"
+            },
+            "Time": "23:59:00"
+          },
+          "HotelPenalty": {
+            "@type": "HotelPenaltyPercent",
+            "appliesTo": "Amount",
+            "Percent": 0
+          },
+          "Refundable": "Yes"
+        },
+        {
+          "@type": "CancelPenalty",
+          "Description": "After this time, starting Jul 09, 2026, 00:00 local hotel time, a fee of 100% of the total stay will be charged for cancellations made early.",
+          "Deadline": {
+            "@type": "Deadline",
+            "SpecificDate": {
+              "start": "2026-07-09"
+            }
+          },
+          "HotelPenalty": {
+            "@type": "HotelPenaltyPercent",
+            "appliesTo": "Amount",
+            "Percent": 100
+          },
+          "Refundable": "No"
+        }
+      ],
+      "Description": [
+        "Semi-Flex",
+        "Stricter Than Standard Cxl Policy.",
+        "See Terms And Conditions For Cxl Policy.",
+        "1 Queen Bed",
+        "Mini Fridge-Nespresso-WiFi Available",
+        "43 Inch HD TV-Bathrobes-Slippers"
+      ],
+      "DepositPolicy": {
+        "@type": "DepositPolicy",
+        "Deposit": [
+          {
+            "@type": "DepositAmount",
+            "CurrencyAmount": {
+              "value": 0,
+              "code": "USD"
+            }
+          }
+        ]
+      },
+      "RatePaymentInfo": "PostPay"
+    }
+  },
+  "reservationPnr": "GZXH5R",
+  "reservationSupplierLocator": "3444277574"
+}
