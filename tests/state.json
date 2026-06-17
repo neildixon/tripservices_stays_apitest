@@ -1,13 +1,13 @@
 {
-  "chainCode": "UP",
-  "propertyCode": "B8247",
-  "paginationId": "30b6dafa-89d4-4ce0-b6da-fa89d4ace0c2",
-  "offerId": "9dd38e82-b6d3-46ca-98d6-0e8c503bcd2b:86723f3a811f0479a959ed1e12508cea",
+  "chainCode": "SM",
+  "propertyCode": "B8707",
+  "paginationId": "76585c16-a434-4a11-985c-16a4344a1184",
+  "offerId": "3d1d6baa-a117-4b3a-8fa3-bb40f5a4a119:573472adade1c5c536fba3c0ad5d0d27",
   "offer": {
     "@type": "CatalogOfferingHospitality",
-    "id": "9dd38e82-b6d3-46ca-98d6-0e8c503bcd2b:86723f3a811f0479a959ed1e12508cea",
+    "id": "3d1d6baa-a117-4b3a-8fa3-bb40f5a4a119:573472adade1c5c536fba3c0ad5d0d27",
     "Identifier": {
-      "value": "9dd38e82-b6d3-46ca-98d6-0e8c503bcd2b:86723f3a811f0479a959ed1e12508cea",
+      "value": "3d1d6baa-a117-4b3a-8fa3-bb40f5a4a119:573472adade1c5c536fba3c0ad5d0d27",
       "authority": "TVPT"
     },
     "ProductOptions": [
@@ -16,72 +16,29 @@
         "Product": [
           {
             "@type": "ProductHospitalityOffer",
-            "Quantity": 9,
-            "propertyDatesRef": "56b29a1b-a8fc-4f15-91e1-b228f73b7ad9",
-            "bookingCode": "A00A0K",
+            "Quantity": 1,
+            "propertyDatesRef": "899670be-9f2a-44c0-889b-12e96c9864b6",
+            "bookingCode": "C1KBP1",
             "RoomType": {
               "@type": "RoomType",
               "RoomCharacteristics": {
                 "@type": "RoomCharacteristics",
                 "typeCode": "82",
+                "viewCode": "20",
+                "viewDescription": "Various Views",
                 "smokingAllowed": "No",
-                "wifiIncluded": "No",
                 "BedConfiguration": [
                   {
                     "quantity": 1,
-                    "bedType": "Queen Bed(s)",
-                    "size": "160 cm X 200 cm"
+                    "bedType": "King Bed(s)",
+                    "size": "180 cm X 200 cm"
                   }
                 ],
                 "accessibleRoom": "No"
               },
               "Description": {
-                "value": "1 Queen Bed Mini Fridge-Nespresso-WiFi Available 43 Inch HD TV-Bathrobes-Slippers"
-              },
-              "RoomAmenity": [
-                {
-                  "@type": "RoomAmenity",
-                  "description": "FRIDGE",
-                  "includedInd": true,
-                  "code": "88"
-                },
-                {
-                  "@type": "RoomAmenity",
-                  "description": "BATHROBES",
-                  "includedInd": true,
-                  "code": "10"
-                },
-                {
-                  "@type": "RoomAmenity",
-                  "description": "NESPRESSO",
-                  "includedInd": true,
-                  "code": "19"
-                },
-                {
-                  "@type": "RoomAmenity",
-                  "description": "HD TV",
-                  "includedInd": true,
-                  "code": "246"
-                },
-                {
-                  "@type": "RoomAmenity",
-                  "description": "MINI FRIDGE",
-                  "includedInd": true,
-                  "code": "164"
-                },
-                {
-                  "@type": "RoomAmenity",
-                  "description": "SLIPPERS",
-                  "includedInd": true,
-                  "code": "228"
-                },
-                {
-                  "@type": "RoomAmenity",
-                  "description": "BATH",
-                  "includedInd": true,
-                  "code": "85"
-                }
-              ]
+                "value": "The Innside Room - King 260 Square Feet, Oversized Windows, King Bed."
+              }
             }
           }
         ]
@@ -92,10 +49,9 @@
       "CurrencyCode": {
         "value": "USD"
       },
-      "Base": 987.84,
-      "TotalTaxes": 152.81,
-      "TotalFees": 0,
-      "TotalPrice": 1140.65,
+      "Base": 1099,
+      "TotalTaxes": 169.1,
+      "TotalPrice": 1268.1,
       "PriceBreakdown": [
         {
           "@type": "PriceBreakdownHospitality",
@@ -110,22 +66,22 @@
                 "CurrencyCode": {
                   "value": "USD"
                 },
-                "Base": 400.82,
+                "Base": 527,
                 "Taxes": {
                   "@type": "TaxesDetail",
-                  "TotalTaxes": 62,
+                  "TotalTaxes": 81.09,
                   "Tax": [
                     {
-                      "value": 62,
+                      "value": 81.09,
                       "currencyCode": "USD",
-                      "taxCode": "25",
-                      "purpose": "Standard",
-                      "description": "Standard",
+                      "taxCode": "8",
+                      "purpose": "Lodging tax",
+                      "description": "Lodging tax",
                       "includedInBase": "No"
                     }
                   ]
                 },
-                "Total": 462.82
+                "Total": 608.09
               }
             },
             {
@@ -137,46 +93,32 @@
                 "CurrencyCode": {
                   "value": "USD"
                 },
-                "Base": 587.02,
+                "Base": 572,
                 "Taxes": {
                   "@type": "TaxesDetail",
-                  "TotalTaxes": 90.81,
+                  "TotalTaxes": 88.01,
                   "Tax": [
                     {
-                      "value": 90.81,
+                      "value": 88.01,
                       "currencyCode": "USD",
-                      "taxCode": "25",
-                      "purpose": "Standard",
-                      "description": "Standard",
+                      "taxCode": "8",
+                      "purpose": "Lodging tax",
+                      "description": "Lodging tax",
                       "includedInBase": "No"
                     }
                   ]
                 },
-                "Total": 677.83
+                "Total": 660.01
               }
             }
           ],
           "AverageNightlyRate": [
             {
-              "value": 493.92,
-              "code": "USD"
+              "value": 549.5,
+              "code": "USD",
+              "approximateInd": true
             }
           ],
-          "AmenitySurcharges": {
-            "@type": "AmenitySurchargesDetail",
-            "Surcharge": [
-              {
-                "value": 0,
-                "currencyCode": "USD",
-                "description": "Crib Surcharge"
-              },
-              {
-                "value": 0,
-                "currencyCode": "USD",
-                "description": "Rollaway Surcharge"
-              }
-            ]
-          },
           "priceChangesDuringStayInd": true
         },
         {
@@ -186,26 +128,22 @@
             "CurrencyCode": {
               "value": "USD"
             },
-            "Base": 987.84,
+            "Base": 1099,
             "Taxes": {
               "@type": "TaxesDetail",
-              "TotalTaxes": 152.81,
+              "TotalTaxes": 169.1,
               "Tax": [
                 {
-                  "value": 152.81,
+                  "value": 169.1,
                   "currencyCode": "USD",
-                  "taxCode": "25",
-                  "purpose": "Standard",
-                  "description": "Standard",
+                  "taxCode": "8",
+                  "purpose": "Lodging tax",
+                  "description": "Lodging tax",
                   "includedInBase": "No"
                 }
               ]
             },
-            "Fees": {
-              "@type": "FeesDetail",
-              "TotalFees": 0
-            },
-            "Total": 1140.65
+            "Total": 1268.1
           },
           "Commission": {
             "@type": "CommissionPercent",
@@ -213,7 +151,7 @@
             "Percent": 10
           },
           "roomPricingType": "Per stay",
-          "Description": "Semi-Flex Stricter Than Standard Cxl Policy. See Terms And Conditions For Cxl Policy."
+          "Description": "Non-Refundable Prepaid Rate"
         }
       ]
     },
@@ -222,69 +160,73 @@
       "Guarantee": [
         {
           "@type": "Guarantee",
-          "code": "CCG",
-          "guaranteeType": "GuaranteeRequired"
+          "guaranteeType": "PrepayRequired"
         }
       ],
       "CancelPenalty": [
         {
           "@type": "CancelPenalty",
-          "Description": "Cancellations are free if made before Jul 09, 2026, 23:59 local hotel time.",
+          "Description": "If you cancel, modify, or do not arrive until Jul 15, 2026, you will be charged with 209.52 USD.",
           "Deadline": {
             "@type": "Deadline",
             "SpecificDate": {
-              "start": "2026-06-17",
-              "end": "2026-07-09"
-            },
-            "Time": "23:59:00"
-          },
-          "HotelPenalty": {
-            "@type": "HotelPenaltyPercent",
-            "appliesTo": "Amount",
-            "Percent": 0
-          },
-          "Refundable": "Yes"
-        },
-        {
-          "@type": "CancelPenalty",
-          "Description": "After this time, starting Jul 09, 2026, 00:00 local hotel time, a fee of 100% of the total stay will be charged for cancellations made early.",
-          "Deadline": {
-            "@type": "Deadline",
-            "SpecificDate": {
-              "start": "2026-07-09"
+              "start": "2026-06-17"
             }
           },
           "HotelPenalty": {
-            "@type": "HotelPenaltyPercent",
-            "appliesTo": "Amount",
-            "Percent": 100
+            "@type": "HotelPenaltyAmount",
+            "Amount": [
+              {
+                "value": 209.52,
+                "code": "USD"
+              }
+            ]
           },
           "Refundable": "No"
         }
       ],
-      "Description": [
-        "Semi-Flex",
-        "Stricter Than Standard Cxl Policy.",
-        "See Terms And Conditions For Cxl Policy.",
-        "1 Queen Bed",
-        "Mini Fridge-Nespresso-WiFi Available",
-        "43 Inch HD TV-Bathrobes-Slippers"
+      "AcceptedCreditCard": [
+        {
+          "value": "AX"
+        },
+        {
+          "value": "CA"
+        },
+        {
+          "value": "DC"
+        },
+        {
+          "value": "DS"
+        },
+        {
+          "value": "EC"
+        },
+        {
+          "value": "IK"
+        },
+        {
+          "value": "VI"
+        },
+        {
+          "value": "JC"
+        }
       ],
-      "DepositPolicy": {
-        "@type": "DepositPolicy",
-        "Deposit": [
-          {
-            "@type": "DepositAmount",
-            "CurrencyAmount": {
-              "value": 0,
-              "code": "USD"
-            }
+      "Description": [
+        "Non-Refundable Prepaid Rate",
+        "The Innside Room - King",
+        "260 Square Feet, Oversized Windows, King Bed."
+      ],
+      "ProductRateCodeInfo": [
+        {
+          "@type": "ProductRateCodeInfo",
+          "RateCodeInfo": {
+            "rateCategory": "Promotional"
           }
-        ]
-      },
-      "RatePaymentInfo": "PostPay"
+        }
+      ],
+      "RatePaymentInfo": "PrePay"
     }
   },
-  "reservationPnr": "GZXH5R",
-  "reservationSupplierLocator": "3444277574"
+  "reservationPnr": "GZXJB1",
+  "reservationSupplierLocator": "3444791911"
 }

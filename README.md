@@ -38,8 +38,17 @@ TP_USERNAME=<your_username>
 TP_PASSWORD="<your_password>"
 CLIENT_ID=<your_client_id>
 CLIENT_SECRET=<your_client_secret>
-XAUTH_TRAVELPORT_ACCESSGROUP_1G=<your_access_group_uuid>
+XAUTH_TRAVELPORT_ACCESSGROUP=<your_access_group_uuid>
 ```
+
+To test against multiple access groups, replace the single variable with suffixed variants — one per group:
+
+```
+XAUTH_TRAVELPORT_ACCESSGROUP_1=<first_uuid>
+XAUTH_TRAVELPORT_ACCESSGROUP_2=<second_uuid>
+```
+
+The runner iterates over all suffixed variants in alphabetical key order. If no suffixed variants exist it falls back to the bare `XAUTH_TRAVELPORT_ACCESSGROUP` value.
 - Node.js installed locally (for running tests outside Docker)
 
 ## Running the tests
@@ -54,13 +63,13 @@ This builds the image and starts the container in detached mode. The Express app
 
 ### 2. Run the full test suite
 
-Tests run locally against the Express app inside Docker. From the project root:
+From the project root:
 
 ```sh
 npm test
 ```
 
-This runs all five test suites in sequence. Each suite depends on state written by the previous one, so the order matters. Results are printed to the terminal.
+This runs all five test suites once per access group defined in `.env`. Each suite depends on state written by the previous one, so the order matters within a run. Results are printed to the terminal.
 
 To run the authentication suite in isolation:
 
@@ -78,4 +87,4 @@ npm run test:auth
 
 - Tests time out after 30 seconds per test. The Travelport pre-production environment can be slow under load; re-running the suite usually resolves transient timeouts.
 - Passive reservation tests (create passive, add passive) are constrained by the trial account: the Travelport GDS validates hotel confirmation numbers against real supplier records, so synthetic values are rejected. These tests verify the endpoint is reachable and accept the known error code (13011) as a pass condition.
-- The `.env` variable `XAUTH_TRAVELPORT_ACCESSGROUP_1G` may change between sessions on the trial configuration. Update it before running the suite if authentication errors occur.
+- The `XAUTH_TRAVELPORT_ACCESSGROUP` value may change between sessions on the trial configuration. Update it before running the suite if authentication errors occur.
