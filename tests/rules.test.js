@@ -17,6 +17,36 @@ function readState() {
 const CHECK_IN = '2026-07-15';
 const CHECK_OUT = '2026-07-17';
 
+// Fresh offer fetched at suite start — guarantees a TVPT (GDS-native) rate suitable for buildfromrequest
+let rulesOffer = null;
+
+beforeAll(async () => {
+  const { chainCode, propertyCode } = readState();
+  if (!chainCode || !propertyCode) return;
+
+  const body = {
+    CatalogOfferingsQueryRequest: {
+      '@type': 'CatalogOfferingsRequestHospitality',
+      CatalogOfferingsRequest: [{
+        '@type': 'CatalogOfferingsRequestHospitality',
+        StayDates: { start: CHECK_IN, end: CHECK_OUT },
+        HotelSearchCriterion: {
+          '@type': 'HotelSearchCriterion',
+          PropertyRequest: [{ '@type': 'PropertyRequest', PropertyKey: { chainCode, propertyCode } }],
+          RoomStayCandidates: {
+            RoomStayCandidate: [{ GuestCounts: { '@type': 'GuestCounts', GuestCount: [{ '@type': 'GuestCount', count: 2, ageQualifyingCode: '10' }] } }],
+          },
+        },
+      }],
+    },
+  };
+
+  const res = await request(app).post('/availability').send(body);
+  const offers = res.body.CatalogOfferingsHospitalityResponse?.CatalogOfferings?.CatalogOffering || [];
+  // buildfromrequest requires a GDS-native rate; prefer TVPT authority
+  rulesOffer = offers.find(o => o.Identifier?.authority === 'TVPT') || offers[0];
+}, 30000);
+
 describe('Hotel Rules', () => {
   test('rules returned for reference payload', async () => {
     const { offerId } = readState();
@@ -40,14 +70,14 @@ describe('Hotel Rules', () => {
   });
 
   test('rules returned for full payload', async () => {
-    const { chainCode, propertyCode, offer } = readState();
+    const { chainCode, propertyCode } = readState();
     expect(chainCode).toBeTruthy();
     expect(propertyCode).toBeTruthy();
-    expect(offer).toBeTruthy();
+    expect(rulesOffer).toBeTruthy();
 
-    const bookingCode = offer.ProductOptions?.[0]?.Product?.[0]?.bookingCode;
+    const bookingCode = rulesOffer.ProductOptions?.[0]?.Product?.[0]?.bookingCode;
     const authorityMap = { TVPT: 'Travelport', BKNG: 'Booking', ETGR: 'EmergingTravel' };
-    const hotelAggregator = authorityMap[offer.Identifier?.authority] || 'Travelport';
+    const hotelAggregator = authorityMap[rulesOffer.Identifier?.authority] || 'Travelport';
 
     const body = {
       OfferQueryHospitalityRequest: {

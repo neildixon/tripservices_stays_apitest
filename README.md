@@ -27,7 +27,6 @@ All live reservations created during a test run are cancelled automatically in t
 
 ## Prerequisites
 
-- Docker and Docker Compose installed
 - A `.env` file in the project root containing valid Travelport TripServices credentials:
 
 ```
@@ -49,38 +48,36 @@ XAUTH_TRAVELPORT_ACCESSGROUP_2=<second_uuid>
 ```
 
 The runner iterates over all suffixed variants in alphabetical key order. If no suffixed variants exist it falls back to the bare `XAUTH_TRAVELPORT_ACCESSGROUP` value.
-- Node.js installed locally (for running tests outside Docker)
 
 ## Running the tests
 
-### 1. Start the Docker container
+Tests can be run directly with Node.js or inside Docker. Docker is only needed if you want an isolated, reproducible environment — for day-to-day development, running locally is faster.
+
+### Locally (Node.js required)
 
 ```sh
-./scripts/start.sh
-```
-
-This builds the image and starts the container in detached mode. The Express app runs on port 3000.
-
-### 2. Run the full test suite
-
-From the project root:
-
-```sh
+npm install
 npm test
 ```
 
-This runs all five test suites once per access group defined in `.env`. Each suite depends on state written by the previous one, so the order matters within a run. Results are printed to the terminal.
+### In Docker
+
+Docker isolates the runtime and guarantees the same Node version regardless of what is installed locally.
+
+```sh
+./scripts/start.sh   # builds image, starts container in detached mode
+npm test             # runs the suite inside the container (via docker compose exec)
+./scripts/stop.sh    # stops and removes the container
+```
+
+---
+
+`npm test` runs all five test suites once per access group defined in `.env`. Each suite depends on state written by the previous one, so the order matters within a run. Results are printed to the terminal.
 
 To run the authentication suite in isolation:
 
 ```sh
 npm run test:auth
-```
-
-### 3. Stop the Docker container
-
-```sh
-./scripts/stop.sh
 ```
 
 ## Notes

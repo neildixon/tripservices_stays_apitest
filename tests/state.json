@@ -1,13 +1,13 @@
 {
   "chainCode": "SM",
   "propertyCode": "B8707",
-  "paginationId": "76585c16-a434-4a11-985c-16a4344a1184",
-  "offerId": "3d1d6baa-a117-4b3a-8fa3-bb40f5a4a119:573472adade1c5c536fba3c0ad5d0d27",
+  "paginationId": "4a62ea9e-8c77-4888-a2ea-9e8c77d888da",
+  "offerId": "10379b9d-3d3a-462a-9731-489315d60d8d:573472adade1c5c536fba3c0ad5d0d27",
   "offer": {
     "@type": "CatalogOfferingHospitality",
-    "id": "3d1d6baa-a117-4b3a-8fa3-bb40f5a4a119:573472adade1c5c536fba3c0ad5d0d27",
+    "id": "10379b9d-3d3a-462a-9731-489315d60d8d:573472adade1c5c536fba3c0ad5d0d27",
     "Identifier": {
-      "value": "3d1d6baa-a117-4b3a-8fa3-bb40f5a4a119:573472adade1c5c536fba3c0ad5d0d27",
+      "value": "10379b9d-3d3a-462a-9731-489315d60d8d:573472adade1c5c536fba3c0ad5d0d27",
       "authority": "TVPT"
     },
     "ProductOptions": [
@@ -17,7 +17,7 @@
           {
             "@type": "ProductHospitalityOffer",
             "Quantity": 1,
-            "propertyDatesRef": "899670be-9f2a-44c0-889b-12e96c9864b6",
+            "propertyDatesRef": "27574ac7-952f-4665-b6a0-908f696858d5",
             "bookingCode": "C1KBP1",
             "RoomType": {
               "@type": "RoomType",
@@ -227,6 +227,6 @@
       "RatePaymentInfo": "PrePay"
     }
   },
-  "reservationPnr": "GZXJB1",
-  "reservationSupplierLocator": "3444791911"
+  "reservationPnr": "GZXJGY",
+  "reservationSupplierLocator": "3443769368"
 }
