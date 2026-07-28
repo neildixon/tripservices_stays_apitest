@@ -179,6 +179,36 @@ Success criteria:
 
 ---
 
+
+## Part 7: Mock Availability endpoint
+
+Goal: Read from a mock availability endpoint to ensure that the tests are running on properties that are definitely available in the pre-production environment.
+
+Workflow context:
+- The `availability.json` file has been added to the directory root and represents a mock endpoint which returns available suppliers with their properties for specific check-in and check-out dates. Fields are named `chainCode`/`propertyCode` for consistency with the rest of the codebase.
+- Confirmed against the live pre-production API: `chainCode`/`propertyCode` pairs in `availability.json` resolve to real, bookable properties (`availability: "Open"`, non-zero rate offers) for the file's `checkIn`/`checkOut` dates.
+- Root cause identified for why this matters: Jest's default test sequencer has no guaranteed file execution order on a fresh run (no test-history cache), so `reservations.test.js` can run before `search.test.js` has populated `state.json`, breaking the property-passing chain. A `globalSetup` script removes this dependency on file-execution order entirely.
+- Ensure the properties and dates from `availability.json` are the ones used across all test suites, replacing the current approach of picking a property from a live location search and per-file hardcoded dates.
+
+Checklist:
+- [x] Create `src/routes/mock.js` — `GET /mock/availability` route serving `availability.json` contents
+- [x] Mount mock route in `src/app.js`
+- [x] Create `tests/globalSetup.js` — calls the mock availability route, picks a property, writes `chainCode`, `propertyCode`, `checkIn`, `checkOut` to `tests/state.json` before any test file runs
+- [x] Register `globalSetup` in the Jest config (`package.json`)
+- [x] Update `tests/search.test.js`: stop persisting `chainCode`/`propertyCode` from the location-search result (location search test now only validates its own response shape, and reuses the seeded dates instead of a second hardcoded date); `search by property ID` and `hotel details` tests read `chainCode`/`propertyCode` from `state.json`
+- [x] Update `tests/availability.test.js`, `tests/rules.test.js`, `tests/reservations.test.js`: replace hardcoded `CHECK_IN`/`CHECK_OUT` constants with values read from `state.json`
+- [x] Fix related ordering fragility found during verification: `rules.test.js`'s reference-payload test now uses the offer already fetched in its own `beforeAll` instead of `offerId` from `state.json` (previously depended on `availability.test.js` having run first)
+- [x] Run full suite locally to confirm the seeded property flows correctly through search, availability, rules, and reservations
+
+Tests:
+- Run `npm test` and confirm all suites pass using a property sourced from `availability.json`, independent of Jest's file execution order.
+- Verified with `jest --clearCache` (simulating a fresh Docker container with no test-history cache): `reservations.test.js` ran first, before `search.test.js` — all 18 tests still passed.
+
+Success criteria:
+- `state.json` is seeded with a `chainCode`/`propertyCode` pair from `availability.json` before any test suite runs, and every downstream suite uses that property and its associated dates.
+
+---
+
 ## Approval
 
 Before any changes beyond planning and documentation are made, the agent will wait for explicit user approval. To proceed with Part 2, reply with one of:

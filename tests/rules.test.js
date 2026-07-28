@@ -14,14 +14,11 @@ function readState() {
   }
 }
 
-const CHECK_IN = '2026-07-15';
-const CHECK_OUT = '2026-07-17';
-
 // Fresh offer fetched at suite start — guarantees a TVPT (GDS-native) rate suitable for buildfromrequest
 let rulesOffer = null;
 
 beforeAll(async () => {
-  const { chainCode, propertyCode } = readState();
+  const { chainCode, propertyCode, checkIn, checkOut } = readState();
   if (!chainCode || !propertyCode) return;
 
   const body = {
@@ -29,7 +26,7 @@ beforeAll(async () => {
       '@type': 'CatalogOfferingsRequestHospitality',
       CatalogOfferingsRequest: [{
         '@type': 'CatalogOfferingsRequestHospitality',
-        StayDates: { start: CHECK_IN, end: CHECK_OUT },
+        StayDates: { start: checkIn, end: checkOut },
         HotelSearchCriterion: {
           '@type': 'HotelSearchCriterion',
           PropertyRequest: [{ '@type': 'PropertyRequest', PropertyKey: { chainCode, propertyCode } }],
@@ -49,8 +46,8 @@ beforeAll(async () => {
 
 describe('Hotel Rules', () => {
   test('rules returned for reference payload', async () => {
-    const { offerId } = readState();
-    expect(offerId).toBeTruthy();
+    expect(rulesOffer).toBeTruthy();
+    const offerId = rulesOffer.id;
 
     const body = {
       OfferQueryBuildFromCatalogOffering: {
@@ -70,7 +67,7 @@ describe('Hotel Rules', () => {
   });
 
   test('rules returned for full payload', async () => {
-    const { chainCode, propertyCode } = readState();
+    const { chainCode, propertyCode, checkIn, checkOut } = readState();
     expect(chainCode).toBeTruthy();
     expect(propertyCode).toBeTruthy();
     expect(rulesOffer).toBeTruthy();
@@ -82,8 +79,8 @@ describe('Hotel Rules', () => {
     const body = {
       OfferQueryHospitalityRequest: {
         '@type': 'OfferQueryHospitalityRequest',
-        checkinDate: CHECK_IN,
-        checkoutDate: CHECK_OUT,
+        checkinDate: checkIn,
+        checkoutDate: checkOut,
         numberOfGuests: 2,
         bookingCode,
         HotelAggregator: hotelAggregator,

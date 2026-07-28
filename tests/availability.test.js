@@ -19,12 +19,9 @@ function saveState(data) {
   fs.writeFileSync(statePath, JSON.stringify({ ...current, ...data }, null, 2));
 }
 
-const CHECK_IN = '2026-07-15';
-const CHECK_OUT = '2026-07-17';
-
 describe('Hotel Availability', () => {
   test('availability returns room/rate options and persists offerId', async () => {
-    const { chainCode, propertyCode } = readState();
+    const { chainCode, propertyCode, checkIn, checkOut } = readState();
     expect(chainCode).toBeTruthy();
     expect(propertyCode).toBeTruthy();
 
@@ -34,7 +31,7 @@ describe('Hotel Availability', () => {
         CatalogOfferingsRequest: [
           {
             '@type': 'CatalogOfferingsRequestHospitality',
-            StayDates: { start: CHECK_IN, end: CHECK_OUT },
+            StayDates: { start: checkIn, end: checkOut },
             HotelSearchCriterion: {
               '@type': 'HotelSearchCriterion',
               PropertyRequest: [

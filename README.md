@@ -4,7 +4,7 @@
 
 This project is an integration test suite for the Travelport TripServices Stays API (v11, pre-production). It validates all Stays endpoints required before building a hotel booking platform: authentication, hotel search and details, availability, rules, and reservations.
 
-The suite uses a minimal Express.js app as a local proxy to the Travelport API. Tests call the local Express routes, which forward requests to `api.pp.travelport.net`. Credentials are read from a `.env` file at startup. A shared `tests/state.json` file carries identifiers (property key, offer ID, reservation PNR) between test suites so they run in a defined sequence.
+The suite uses a minimal Express.js app as a local proxy to the Travelport API. Tests call the local Express routes, which forward requests to `api.pp.travelport.net`. Credentials are read from a `.env` file at startup. A Jest `globalSetup` step (`tests/globalSetup.js`) runs before any test file: it reads `availability.json` — a mock endpoint, served locally via `GET /mock/availability`, listing properties known to have live availability in pre-production — and seeds `tests/state.json` with a `chainCode`/`propertyCode` pair and check-in/check-out dates. Test suites then read and write further identifiers (offer ID, reservation PNR) to `tests/state.json` as they run, independent of file execution order.
 
 All live reservations created during a test run are cancelled automatically in the afterAll cleanup.
 
@@ -72,7 +72,7 @@ npm test             # runs the suite inside the container (via docker compose e
 
 ---
 
-`npm test` runs all five test suites once per access group defined in `.env`. Each suite depends on state written by the previous one, so the order matters within a run. Results are printed to the terminal.
+`npm test` runs all five test suites once per access group defined in `.env`. The property and dates used throughout are seeded up front by `globalSetup` from `availability.json`, so suites do not depend on each other's file execution order. Results are printed to the terminal.
 
 To run the authentication suite in isolation:
 

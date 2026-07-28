@@ -1,13 +1,17 @@
 {
-  "chainCode": "SM",
-  "propertyCode": "B8707",
-  "paginationId": "4a62ea9e-8c77-4888-a2ea-9e8c77d888da",
-  "offerId": "10379b9d-3d3a-462a-9731-489315d60d8d:573472adade1c5c536fba3c0ad5d0d27",
+  "chainCode": "PE",
+  "propertyCode": "10082",
+  "checkIn": "2026-08-21",
+  "checkOut": "2026-08-22",
+  "reservationPnr": "H064P3",
+  "reservationSupplierLocator": "3446526489",
+  "paginationId": "bde12199-c6bf-4ee8-a121-99c6bf1ee86f",
+  "offerId": "b70d9609-34e5-4697-bd7a-eb8a8d940afd:fd714d0e8c36cb24232ba9c3857238b2",
   "offer": {
     "@type": "CatalogOfferingHospitality",
-    "id": "10379b9d-3d3a-462a-9731-489315d60d8d:573472adade1c5c536fba3c0ad5d0d27",
+    "id": "b70d9609-34e5-4697-bd7a-eb8a8d940afd:fd714d0e8c36cb24232ba9c3857238b2",
     "Identifier": {
-      "value": "10379b9d-3d3a-462a-9731-489315d60d8d:573472adade1c5c536fba3c0ad5d0d27",
+      "value": "b70d9609-34e5-4697-bd7a-eb8a8d940afd:fd714d0e8c36cb24232ba9c3857238b2",
       "authority": "TVPT"
     },
     "ProductOptions": [
@@ -16,17 +20,16 @@
         "Product": [
           {
             "@type": "ProductHospitalityOffer",
-            "Quantity": 1,
-            "propertyDatesRef": "27574ac7-952f-4665-b6a0-908f696858d5",
-            "bookingCode": "C1KBP1",
+            "Quantity": 9,
+            "propertyDatesRef": "d2a758da-aa06-4708-bd1e-fd97c80f0734",
+            "bookingCode": "A00LV0",
             "RoomType": {
               "@type": "RoomType",
               "RoomCharacteristics": {
                 "@type": "RoomCharacteristics",
                 "typeCode": "82",
-                "viewCode": "20",
-                "viewDescription": "Various Views",
                 "smokingAllowed": "No",
+                "wifiIncluded": "Yes",
                 "BedConfiguration": [
                   {
                     "quantity": 1,
@@ -37,8 +40,27 @@
                 "accessibleRoom": "No"
               },
               "Description": {
-                "value": "The Innside Room - King 260 Square Feet, Oversized Windows, King Bed."
-              }
+                "value": "1 King Bed Free WiFi/Breakfast Bagel Bar Include/50 Inch TV Seasonal Outdoor Pool/Mini Fridge/Park Free"
+              },
+              "RoomAmenity": [
+                {
+                  "@type": "RoomAmenity",
+                  "description": "FRIDGE",
+                  "includedInd": true,
+                  "code": "88"
+                },
+                {
+                  "@type": "RoomAmenity",
+                  "description": "MINI FRIDGE",
+                  "includedInd": true,
+                  "code": "164"
+                },
+                {
+                  "@type": "RoomAmenity",
+                  "description": "BREAKFAST",
+                  "code": "189"
+                }
+              ]
             }
           }
         ]
@@ -49,9 +71,10 @@
       "CurrencyCode": {
         "value": "USD"
       },
-      "Base": 1099,
-      "TotalTaxes": 169.1,
-      "TotalPrice": 1268.1,
+      "Base": 159,
+      "TotalTaxes": 20.67,
+      "TotalFees": 0,
+      "TotalPrice": 179.67,
       "PriceBreakdown": [
         {
           "@type": "PriceBreakdownHospitality",
@@ -59,67 +82,53 @@
           "NightlyRate": [
             {
               "@type": "NightlyRate",
-              "startDate": "2026-07-15",
+              "startDate": "2026-08-21",
               "nights": 1,
               "Amount": {
                 "@type": "Amount",
                 "CurrencyCode": {
                   "value": "USD"
                 },
-                "Base": 527,
+                "Base": 159,
                 "Taxes": {
                   "@type": "TaxesDetail",
-                  "TotalTaxes": 81.09,
+                  "TotalTaxes": 20.67,
                   "Tax": [
                     {
-                      "value": 81.09,
+                      "value": 20.67,
                       "currencyCode": "USD",
-                      "taxCode": "8",
-                      "purpose": "Lodging tax",
-                      "description": "Lodging tax",
+                      "taxCode": "25",
+                      "purpose": "Standard",
+                      "description": "Standard",
                       "includedInBase": "No"
                     }
                   ]
                 },
-                "Total": 608.09
-              }
-            },
-            {
-              "@type": "NightlyRate",
-              "startDate": "2026-07-16",
-              "nights": 1,
-              "Amount": {
-                "@type": "Amount",
-                "CurrencyCode": {
-                  "value": "USD"
-                },
-                "Base": 572,
-                "Taxes": {
-                  "@type": "TaxesDetail",
-                  "TotalTaxes": 88.01,
-                  "Tax": [
-                    {
-                      "value": 88.01,
-                      "currencyCode": "USD",
-                      "taxCode": "8",
-                      "purpose": "Lodging tax",
-                      "description": "Lodging tax",
-                      "includedInBase": "No"
-                    }
-                  ]
-                },
-                "Total": 660.01
+                "Total": 179.67
               }
             }
           ],
           "AverageNightlyRate": [
             {
-              "value": 549.5,
-              "code": "USD",
-              "approximateInd": true
+              "value": 159,
+              "code": "USD"
             }
           ],
-          "priceChangesDuringStayInd": true
+          "AmenitySurcharges": {
+            "@type": "AmenitySurchargesDetail",
+            "Surcharge": [
+              {
+                "value": 0,
+                "currencyCode": "USD",
+                "description": "Crib Surcharge"
+              },
+              {
+                "value": 0,
+                "currencyCode": "USD",
+                "description": "Rollaway Surcharge"
+              }
+            ]
+          }
         },
         {
           "@type": "PriceBreakdownHospitality",
@@ -128,22 +137,26 @@
             "CurrencyCode": {
               "value": "USD"
             },
-            "Base": 1099,
+            "Base": 159,
             "Taxes": {
               "@type": "TaxesDetail",
-              "TotalTaxes": 169.1,
+              "TotalTaxes": 20.67,
               "Tax": [
                 {
-                  "value": 169.1,
+                  "value": 20.67,
                   "currencyCode": "USD",
-                  "taxCode": "8",
-                  "purpose": "Lodging tax",
-                  "description": "Lodging tax",
+                  "taxCode": "25",
+                  "purpose": "Standard",
+                  "description": "Standard",
                   "includedInBase": "No"
                 }
               ]
             },
-            "Total": 1268.1
+            "Fees": {
+              "@type": "FeesDetail",
+              "TotalFees": 0
+            },
+            "Total": 179.67
           },
           "Commission": {
             "@type": "CommissionPercent",
@@ -151,7 +164,7 @@
             "Percent": 10
           },
           "roomPricingType": "Per stay",
-          "Description": "Non-Refundable Prepaid Rate"
+          "Description": "Flexible Rate"
         }
       ]
     },
@@ -160,73 +173,68 @@
       "Guarantee": [
         {
           "@type": "Guarantee",
-          "guaranteeType": "PrepayRequired"
+          "code": "CCG",
+          "guaranteeType": "GuaranteeRequired"
         }
       ],
       "CancelPenalty": [
         {
           "@type": "CancelPenalty",
-          "Description": "If you cancel, modify, or do not arrive until Jul 15, 2026, you will be charged with 209.52 USD.",
+          "Description": "Cancellations are free if made before Aug 20, 2026, 23:59 local hotel time.",
           "Deadline": {
             "@type": "Deadline",
             "SpecificDate": {
-              "start": "2026-06-17"
+              "start": "2026-07-28",
+              "end": "2026-08-20"
+            },
+            "Time": "23:59:00"
+          },
+          "HotelPenalty": {
+            "@type": "HotelPenaltyPercent",
+            "appliesTo": "Amount",
+            "Percent": 0
+          },
+          "Refundable": "Yes"
+        },
+        {
+          "@type": "CancelPenalty",
+          "Description": "After this time, starting Aug 21, 2026, 00:00 local hotel time, a fee of 100% of the total stay will be charged for cancellations made early.",
+          "Deadline": {
+            "@type": "Deadline",
+            "SpecificDate": {
+              "start": "2026-08-21"
             }
           },
           "HotelPenalty": {
-            "@type": "HotelPenaltyAmount",
-            "Amount": [
-              {
-                "value": 209.52,
-                "code": "USD"
-              }
-            ]
+            "@type": "HotelPenaltyPercent",
+            "appliesTo": "Amount",
+            "Percent": 100
           },
           "Refundable": "No"
         }
       ],
-      "AcceptedCreditCard": [
-        {
-          "value": "AX"
-        },
-        {
-          "value": "CA"
-        },
-        {
-          "value": "DC"
-        },
-        {
-          "value": "DS"
-        },
-        {
-          "value": "EC"
-        },
-        {
-          "value": "IK"
-        },
-        {
-          "value": "VI"
-        },
-        {
-          "value": "JC"
-        }
-      ],
       "Description": [
-        "Non-Refundable Prepaid Rate",
-        "The Innside Room - King",
-        "260 Square Feet, Oversized Windows, King Bed."
+        "Flexible Rate",
+        "1 King Bed",
+        "Free WiFi/Breakfast Bagel Bar Include/50 Inch TV",
+        "Seasonal Outdoor Pool/Mini Fridge/Park Free"
       ],
-      "ProductRateCodeInfo": [
-        {
-          "@type": "ProductRateCodeInfo",
-          "RateCodeInfo": {
-            "rateCategory": "Promotional"
+      "MealsIncluded": {
+        "breakfastInd": true
+      },
+      "DepositPolicy": {
+        "@type": "DepositPolicy",
+        "Deposit": [
+          {
+            "@type": "DepositAmount",
+            "CurrencyAmount": {
+              "value": 0,
+              "code": "USD"
+            }
           }
-        }
-      ],
-      "RatePaymentInfo": "PrePay"
+        ]
+      },
+      "RatePaymentInfo": "PostPay"
     }
-  },
-  "reservationPnr": "GZXJGY",
-  "reservationSupplierLocator": "3443769368"
+  }
 }

@@ -1,0 +1,38 @@
+{
+  "snapshotDate": "2026-07-28",
+  "environment": "pre-production",
+  "searchCriteria": {
+    "checkIn": "2026-08-21",
+    "checkOut": "2026-08-22"
+  },
+  "properties": [
+    {
+      "propertyCode": "10082",
+      "chainCode": "PE"
+    },
+    {
+      "propertyCode": "08172",
+      "chainCode": "PE"
+    },
+    {
+      "propertyCode": "49193",
+      "chainCode": "PE"
+    },
+    {
+      "propertyCode": "35222",
+      "chainCode": "TA"
+    },
+    {
+      "propertyCode": "28570",
+      "chainCode": "TA"
+    },
+    {
+      "propertyCode": "50712",
+      "chainCode": "TA"
+    },
+    {
+      "propertyCode": "13718",
+      "chainCode": "DT"
+    }
+  ]
+}

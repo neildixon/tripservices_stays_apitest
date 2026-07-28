@@ -19,16 +19,18 @@ function saveState(data) {
   fs.writeFileSync(statePath, JSON.stringify({ ...current, ...data }, null, 2));
 }
 
-const CHECK_IN = '2026-07-15';
-const CHECK_OUT = '2026-07-17';
-
 describe('Hotel Search and Details', () => {
-  test('search by location returns results and persists propertyId', async () => {
+  test('search by location returns results', async () => {
+    // Location search doesn't depend on the seeded property, but reuses its
+    // dates (from availability.json via globalSetup) to avoid a second
+    // hardcoded date going stale independently.
+    const { checkIn, checkOut } = readState();
+
     const body = {
       PropertiesQuerySearch: {
         '@type': 'PropertiesQuerySearch',
-        CheckInDate: CHECK_IN,
-        CheckOutDate: CHECK_OUT,
+        CheckInDate: checkIn,
+        CheckOutDate: checkOut,
         RoomStayCandidate: [
           {
             GuestCounts: {
@@ -52,29 +54,20 @@ describe('Hotel Search and Details', () => {
     expect(Array.isArray(properties)).toBe(true);
     expect(properties.length).toBeGreaterThan(0);
 
-    // Prefer an Open property for downstream availability tests; fall back to first
-    const openProperty = properties.find(p => p.availability === 'Open') || properties[0];
-    const chainCode = openProperty.Property?.PropertyKey?.chainCode;
-    const propertyCode = openProperty.Property?.PropertyKey?.propertyCode;
-    expect(chainCode).toBeTruthy();
-    expect(propertyCode).toBeTruthy();
-
-    saveState({ chainCode, propertyCode });
-
     const paginationId = res.body.PropertiesResponse?.Properties?.Identifier?.value;
     if (paginationId) saveState({ paginationId });
   });
 
   test('search by property ID returns results', async () => {
-    const { chainCode, propertyCode } = readState();
+    const { chainCode, propertyCode, checkIn, checkOut } = readState();
     expect(chainCode).toBeTruthy();
     expect(propertyCode).toBeTruthy();
 
     const body = {
       PropertiesQuerySpecificPropertyList: {
         '@type': 'PropertiesQuerySpecificPropertyList',
-        checkinDate: CHECK_IN,
-        checkoutDate: CHECK_OUT,
+        checkinDate: checkIn,
+        checkoutDate: checkOut,
         numberOfGuests: 2,
         PropertyKey: [{ chainCode, propertyCode }],
       },

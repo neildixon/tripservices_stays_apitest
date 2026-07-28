@@ -8,7 +8,7 @@ Endpoints under the following areas need to be tested thoroughly.
 
 - Authentication
 - Hotel Search 
-- Hottel Details
+- Hotel Details
 - Hotel Availability
 - Hotel Rules
 - Hotel Reservation

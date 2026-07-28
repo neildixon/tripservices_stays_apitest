@@ -21,8 +21,9 @@ function saveState(data) {
   fs.writeFileSync(statePath, JSON.stringify({ ...current, ...data }, null, 2));
 }
 
-const CHECK_IN = '2026-07-15';
-const CHECK_OUT = '2026-07-17';
+// Populated from state.json (seeded by tests/globalSetup.js) in beforeAll below
+let CHECK_IN = null;
+let CHECK_OUT = null;
 
 // Track PNRs created during tests for cleanup
 const createdReservations = [];
@@ -54,8 +55,10 @@ let currentRunPnr = null;
 let currentRunSupplierLocator = null;
 
 beforeAll(async () => {
-  const { chainCode, propertyCode } = readState();
+  const { chainCode, propertyCode, checkIn, checkOut } = readState();
   if (!chainCode || !propertyCode) throw new Error('No property in state.json — run search tests first');
+  CHECK_IN = checkIn;
+  CHECK_OUT = checkOut;
 
   const body = {
     CatalogOfferingsQueryRequest: {
