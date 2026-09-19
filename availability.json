@@ -1,38 +1,42 @@
 {
-  "snapshotDate": "2026-07-28",
+  "snapshotDate": "2026-09-18",
   "environment": "pre-production",
   "searchCriteria": {
-    "checkIn": "2026-08-21",
-    "checkOut": "2026-08-22"
+    "checkIn": "2026-10-18",
+    "checkOut": "2026-10-19"
   },
   "properties": [
     {
-      "propertyCode": "10082",
-      "chainCode": "PE"
+      "propertyCode": "08105",
+      "chainCode": "QQ"
     },
     {
-      "propertyCode": "08172",
-      "chainCode": "PE"
+      "propertyCode": "G1760",
+      "chainCode": "QQ"
     },
     {
-      "propertyCode": "49193",
-      "chainCode": "PE"
+      "propertyCode": "B5896",
+      "chainCode": "QQ"
     },
     {
-      "propertyCode": "35222",
-      "chainCode": "TA"
+      "propertyCode": "A2558",
+      "chainCode": "QQ"
     },
     {
-      "propertyCode": "28570",
-      "chainCode": "TA"
+      "propertyCode": "E0407",
+      "chainCode": "QQ"
     },
     {
-      "propertyCode": "50712",
-      "chainCode": "TA"
+      "propertyCode": "34635",
+      "chainCode": "QQ"
     },
     {
-      "propertyCode": "13718",
-      "chainCode": "DT"
+      "propertyCode": "62063",
+      "chainCode": "QQ"
+    },
+    {
+      "propertyCode": "C4944",
+      "chainCode": "QQ"
     }
   ]
 }

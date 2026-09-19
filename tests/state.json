@@ -1,17 +1,17 @@
 {
-  "chainCode": "PE",
-  "propertyCode": "10082",
-  "checkIn": "2026-08-21",
-  "checkOut": "2026-08-22",
-  "reservationPnr": "H064P3",
-  "reservationSupplierLocator": "3446526489",
-  "paginationId": "bde12199-c6bf-4ee8-a121-99c6bf1ee86f",
-  "offerId": "b70d9609-34e5-4697-bd7a-eb8a8d940afd:fd714d0e8c36cb24232ba9c3857238b2",
+  "chainCode": "QQ",
+  "propertyCode": "08105",
+  "checkIn": "2026-10-18",
+  "checkOut": "2026-10-19",
+  "reservationPnr": "HN5WG7",
+  "reservationSupplierLocator": "3451373560",
+  "paginationId": "46a4d9ea-134b-4d89-a4d9-ea134b6d89bd",
+  "offerId": "7b3ebcb9-be46-4e22-8f7e-14f8af17002c:e273ca800d72dd5f22d02862f2920ea6",
   "offer": {
     "@type": "CatalogOfferingHospitality",
-    "id": "b70d9609-34e5-4697-bd7a-eb8a8d940afd:fd714d0e8c36cb24232ba9c3857238b2",
+    "id": "7b3ebcb9-be46-4e22-8f7e-14f8af17002c:e273ca800d72dd5f22d02862f2920ea6",
     "Identifier": {
-      "value": "b70d9609-34e5-4697-bd7a-eb8a8d940afd:fd714d0e8c36cb24232ba9c3857238b2",
+      "value": "7b3ebcb9-be46-4e22-8f7e-14f8af17002c:e273ca800d72dd5f22d02862f2920ea6",
       "authority": "TVPT"
     },
     "ProductOptions": [
@@ -21,44 +21,51 @@
           {
             "@type": "ProductHospitalityOffer",
             "Quantity": 9,
-            "propertyDatesRef": "d2a758da-aa06-4708-bd1e-fd97c80f0734",
-            "bookingCode": "A00LV0",
+            "propertyDatesRef": "08b1932c-5934-481d-b542-521bd1e38be3",
+            "bookingCode": "A04B0T",
             "RoomType": {
               "@type": "RoomType",
               "RoomCharacteristics": {
                 "@type": "RoomCharacteristics",
-                "typeCode": "82",
+                "typeCode": "83",
                 "smokingAllowed": "No",
-                "wifiIncluded": "Yes",
+                "wifiIncluded": "No",
                 "BedConfiguration": [
                   {
                     "quantity": 1,
-                    "bedType": "King Bed(s)",
-                    "size": "180 cm X 200 cm"
+                    "bedType": "Queen Bed(s)",
+                    "size": "160 cm X 200 cm"
                   }
                 ],
                 "accessibleRoom": "No"
               },
               "Description": {
-                "value": "1 King Bed Free WiFi/Breakfast Bagel Bar Include/50 Inch TV Seasonal Outdoor Pool/Mini Fridge/Park Free"
+                "value": "Superior 1 Queen Room WiFi Available-42 Inch HD TV- Refrigerator Work Desk"
               },
               "RoomAmenity": [
                 {
                   "@type": "RoomAmenity",
-                  "description": "FRIDGE",
+                  "description": "REFRIGERATOR",
                   "includedInd": true,
                   "code": "88"
                 },
                 {
                   "@type": "RoomAmenity",
-                  "description": "MINI FRIDGE",
+                  "description": "HD TV",
                   "includedInd": true,
-                  "code": "164"
+                  "code": "246"
                 },
                 {
                   "@type": "RoomAmenity",
-                  "description": "BREAKFAST",
-                  "code": "189"
+                  "description": "DESK",
+                  "includedInd": true,
+                  "code": "28"
+                },
+                {
+                  "@type": "RoomAmenity",
+                  "description": "WORK DESK",
+                  "includedInd": true,
+                  "code": "64"
                 }
               ]
             }
@@ -71,10 +78,10 @@
       "CurrencyCode": {
         "value": "USD"
       },
-      "Base": 159,
-      "TotalTaxes": 20.67,
+      "Base": 141.68,
+      "TotalTaxes": 29.38,
       "TotalFees": 0,
-      "TotalPrice": 179.67,
+      "TotalPrice": 171.06,
       "PriceBreakdown": [
         {
           "@type": "PriceBreakdownHospitality",
@@ -82,20 +89,20 @@
           "NightlyRate": [
             {
               "@type": "NightlyRate",
-              "startDate": "2026-08-21",
+              "startDate": "2026-10-18",
               "nights": 1,
               "Amount": {
                 "@type": "Amount",
                 "CurrencyCode": {
                   "value": "USD"
                 },
-                "Base": 159,
+                "Base": 141.68,
                 "Taxes": {
                   "@type": "TaxesDetail",
-                  "TotalTaxes": 20.67,
+                  "TotalTaxes": 29.38,
                   "Tax": [
                     {
-                      "value": 20.67,
+                      "value": 29.38,
                       "currencyCode": "USD",
                       "taxCode": "25",
                       "purpose": "Standard",
@@ -104,13 +111,13 @@
                     }
                   ]
                 },
-                "Total": 179.67
+                "Total": 171.06
               }
             }
           ],
           "AverageNightlyRate": [
             {
-              "value": 159,
+              "value": 141.68,
               "code": "USD"
             }
           ],
@@ -118,12 +125,12 @@
             "@type": "AmenitySurchargesDetail",
             "Surcharge": [
               {
-                "value": 0,
+                "value": 20,
                 "currencyCode": "USD",
                 "description": "Crib Surcharge"
               },
               {
-                "value": 0,
+                "value": 20,
                 "currencyCode": "USD",
                 "description": "Rollaway Surcharge"
               }
@@ -137,13 +144,13 @@
             "CurrencyCode": {
               "value": "USD"
             },
-            "Base": 159,
+            "Base": 141.68,
             "Taxes": {
               "@type": "TaxesDetail",
-              "TotalTaxes": 20.67,
+              "TotalTaxes": 29.38,
               "Tax": [
                 {
-                  "value": 20.67,
+                  "value": 29.38,
                   "currencyCode": "USD",
                   "taxCode": "25",
                   "purpose": "Standard",
@@ -156,7 +163,7 @@
               "@type": "FeesDetail",
               "TotalFees": 0
             },
-            "Total": 179.67
+            "Total": 171.06
           },
           "Commission": {
             "@type": "CommissionPercent",
@@ -164,7 +171,7 @@
             "Percent": 10
           },
           "roomPricingType": "Per stay",
-          "Description": "Flexible Rate"
+          "Description": "Restricted Cxl Stricter Than Standard Cxl Policy. See Terms And Conditions For Cxl Policy."
         }
       ]
     },
@@ -180,12 +187,12 @@
       "CancelPenalty": [
         {
           "@type": "CancelPenalty",
-          "Description": "Cancellations are free if made before Aug 20, 2026, 23:59 local hotel time.",
+          "Description": "Cancellations are free if made before Oct 13, 2026, 23:59 local hotel time.",
           "Deadline": {
             "@type": "Deadline",
             "SpecificDate": {
-              "start": "2026-07-28",
-              "end": "2026-08-20"
+              "start": "2026-09-19",
+              "end": "2026-10-13"
             },
             "Time": "23:59:00"
           },
@@ -198,11 +205,11 @@
         },
         {
           "@type": "CancelPenalty",
-          "Description": "After this time, starting Aug 21, 2026, 00:00 local hotel time, a fee of 100% of the total stay will be charged for cancellations made early.",
+          "Description": "After this time, starting Oct 13, 2026, 00:00 local hotel time, a fee of 100% of the total stay will be charged for cancellations made early.",
           "Deadline": {
             "@type": "Deadline",
             "SpecificDate": {
-              "start": "2026-08-21"
+              "start": "2026-10-13"
             }
           },
           "HotelPenalty": {
@@ -214,14 +221,13 @@
         }
       ],
       "Description": [
-        "Flexible Rate",
-        "1 King Bed",
-        "Free WiFi/Breakfast Bagel Bar Include/50 Inch TV",
-        "Seasonal Outdoor Pool/Mini Fridge/Park Free"
+        "Restricted Cxl",
+        "Stricter Than Standard Cxl Policy.",
+        "See Terms And Conditions For Cxl Policy.",
+        "Superior 1 Queen Room",
+        "WiFi Available-42 Inch HD TV-",
+        "Refrigerator Work Desk"
       ],
-      "MealsIncluded": {
-        "breakfastInd": true
-      },
       "DepositPolicy": {
         "@type": "DepositPolicy",
         "Deposit": [
