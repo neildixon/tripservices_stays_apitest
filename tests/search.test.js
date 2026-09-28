@@ -1,49 +1,25 @@
-require('dotenv').config();
 const request = require('supertest');
-const fs = require('fs');
-const path = require('path');
 const app = require('../src/app');
+const { state, guestCounts } = require('./helpers');
 
-const statePath = path.join(__dirname, 'state.json');
+const { chainCode, propertyCode, checkIn, checkOut } = state;
 
-function readState() {
-  try {
-    return JSON.parse(fs.readFileSync(statePath, 'utf8'));
-  } catch {
-    return {};
-  }
-}
-
-function saveState(data) {
-  const current = readState();
-  fs.writeFileSync(statePath, JSON.stringify({ ...current, ...data }, null, 2));
-}
+// Set by the location search, used by the pagination test
+let paginationId = null;
 
 describe('Hotel Search and Details', () => {
   test('search by location returns results', async () => {
-    // Location search doesn't depend on the seeded property, but reuses its
-    // dates (from availability.json via globalSetup) to avoid a second
-    // hardcoded date going stale independently.
-    const { checkIn, checkOut } = readState();
-
     const body = {
       PropertiesQuerySearch: {
         '@type': 'PropertiesQuerySearch',
         CheckInDate: checkIn,
         CheckOutDate: checkOut,
-        RoomStayCandidate: [
-          {
-            GuestCounts: {
-              '@type': 'GuestCounts',
-              GuestCount: [{ '@type': 'GuestCount', count: 2, ageQualifyingCode: '10' }],
-            },
-          },
-        ],
+        RoomStayCandidate: [{ GuestCounts: guestCounts(2) }],
         SearchBy: {
-        '@type': 'SearchByCity',
-        SearchCity: 'NYC',
-        SearchRadius: { value: 25, unitOfDistance: 'Miles' },
-      },
+          '@type': 'SearchByCity',
+          SearchCity: 'NYC',
+          SearchRadius: { value: 25, unitOfDistance: 'Miles' },
+        },
       },
     };
 
@@ -54,15 +30,12 @@ describe('Hotel Search and Details', () => {
     expect(Array.isArray(properties)).toBe(true);
     expect(properties.length).toBeGreaterThan(0);
 
-    const paginationId = res.body.PropertiesResponse?.Properties?.Identifier?.value;
-    if (paginationId) saveState({ paginationId });
+    // NYC within 25 miles returns more than one page of properties
+    paginationId = res.body.PropertiesResponse?.Properties?.Identifier?.value;
+    expect(paginationId).toBeTruthy();
   });
 
   test('search by property ID returns results', async () => {
-    const { chainCode, propertyCode, checkIn, checkOut } = readState();
-    expect(chainCode).toBeTruthy();
-    expect(propertyCode).toBeTruthy();
-
     const body = {
       PropertiesQuerySpecificPropertyList: {
         '@type': 'PropertiesQuerySpecificPropertyList',
@@ -82,12 +55,7 @@ describe('Hotel Search and Details', () => {
   });
 
   test('hotel details returns property information', async () => {
-    const { chainCode, propertyCode } = readState();
-    expect(chainCode).toBeTruthy();
-    expect(propertyCode).toBeTruthy();
-
-    const res = await request(app)
-      .get(`/search/details?chainCode=${chainCode}&propertyCode=${propertyCode}`);
+    const res = await request(app).get('/search/details').query({ chainCode, propertyCode });
     expect(res.status).toBe(200);
 
     const properties = res.body.PropertiesResponse?.Properties?.PropertyInfo;
@@ -96,19 +64,13 @@ describe('Hotel Search and Details', () => {
   });
 
   test('search pagination returns a second page of results', async () => {
-    const { paginationId } = readState();
-    if (!paginationId) {
-      console.log('No pagination identifier available — search returned fewer than 100 results');
-      return;
-    }
+    expect(paginationId).toBeTruthy();
 
-    const res = await request(app).get(`/search/page/${paginationId}?pageNumber=2`);
+    const res = await request(app).get(`/search/page/${paginationId}`).query({ pageNumber: 2 });
     expect(res.status).toBe(200);
 
     const properties = res.body.PropertiesResponse?.Properties?.PropertyInfo;
     expect(Array.isArray(properties)).toBe(true);
     expect(properties.length).toBeGreaterThan(0);
-
-    saveState({ paginationId: res.body.PropertiesResponse?.Properties?.Identifier?.value || paginationId });
-  }, 30000);
+  });
 });

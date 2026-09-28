@@ -1,4 +1,3 @@
-require('dotenv').config();
 const express = require('express');
 const searchRouter = require('./routes/search');
 const availabilityRouter = require('./routes/availability');

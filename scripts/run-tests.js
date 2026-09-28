@@ -1,9 +1,9 @@
-require('dotenv').config();
+require('dotenv').config({ quiet: true });
 const { execSync } = require('child_process');
 
 const suffixed = Object.entries(process.env)
   .filter(([key]) => /^XAUTH_TRAVELPORT_ACCESSGROUP_\w+$/.test(key))
-  .sort(([a], [b]) => a.localeCompare(b));
+  .sort(([a], [b]) => a.localeCompare(b, undefined, { numeric: true }));
 
 const groups = suffixed.length > 0
   ? suffixed

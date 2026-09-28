@@ -1,9 +1,9 @@
 {
-  "snapshotDate": "2026-09-18",
+  "snapshotDate": "2026-09-27",
   "environment": "pre-production",
   "searchCriteria": {
-    "checkIn": "2026-10-18",
-    "checkOut": "2026-10-19"
+    "checkIn": "2026-10-27",
+    "checkOut": "2026-10-28"
   },
   "properties": [
     {
@@ -37,6 +37,414 @@
     {
       "propertyCode": "C4944",
       "chainCode": "QQ"
+    },
+    {
+      "propertyCode": "B5369",
+      "chainCode": "QQ"
+    },
+    {
+      "propertyCode": "45140",
+      "chainCode": "QQ"
+    },
+    {
+      "propertyCode": "46850",
+      "chainCode": "GI"
+    },
+    {
+      "propertyCode": "E0410",
+      "chainCode": "GI"
+    },
+    {
+      "propertyCode": "B3936",
+      "chainCode": "GI"
+    },
+    {
+      "propertyCode": "96582",
+      "chainCode": "GI"
+    },
+    {
+      "propertyCode": "88489",
+      "chainCode": "GI"
+    },
+    {
+      "propertyCode": "B9725",
+      "chainCode": "GI"
+    },
+    {
+      "propertyCode": "92310",
+      "chainCode": "GI"
+    },
+    {
+      "propertyCode": "86391",
+      "chainCode": "GI"
+    },
+    {
+      "propertyCode": "76074",
+      "chainCode": "GI"
+    },
+    {
+      "propertyCode": "E0275",
+      "chainCode": "GI"
+    },
+    {
+      "propertyCode": "E0957",
+      "chainCode": "RU"
+    },
+    {
+      "propertyCode": "H2377",
+      "chainCode": "RU"
+    },
+    {
+      "propertyCode": "D6705",
+      "chainCode": "RU"
+    },
+    {
+      "propertyCode": "H2959",
+      "chainCode": "RU"
+    },
+    {
+      "propertyCode": "E1533",
+      "chainCode": "RU"
+    },
+    {
+      "propertyCode": "D7616",
+      "chainCode": "RU"
+    },
+    {
+      "propertyCode": "H8564",
+      "chainCode": "RU"
+    },
+    {
+      "propertyCode": "E1236",
+      "chainCode": "RU"
+    },
+    {
+      "propertyCode": "E1178",
+      "chainCode": "RU"
+    },
+    {
+      "propertyCode": "H1695",
+      "chainCode": "RU"
+    },
+    {
+      "propertyCode": "04963",
+      "chainCode": "HL"
+    },
+    {
+      "propertyCode": "04272",
+      "chainCode": "HL"
+    },
+    {
+      "propertyCode": "37728",
+      "chainCode": "HL"
+    },
+    {
+      "propertyCode": "52849",
+      "chainCode": "HL"
+    },
+    {
+      "propertyCode": "65223",
+      "chainCode": "HL"
+    },
+    {
+      "propertyCode": "65167",
+      "chainCode": "HL"
+    },
+    {
+      "propertyCode": "99837",
+      "chainCode": "HL"
+    },
+    {
+      "propertyCode": "30879",
+      "chainCode": "HL"
+    },
+    {
+      "propertyCode": "04952",
+      "chainCode": "HL"
+    },
+    {
+      "propertyCode": "04926",
+      "chainCode": "HL"
+    },
+    {
+      "propertyCode": "02865",
+      "chainCode": "ES"
+    },
+    {
+      "propertyCode": "66595",
+      "chainCode": "ES"
+    },
+    {
+      "propertyCode": "19083",
+      "chainCode": "ES"
+    },
+    {
+      "propertyCode": "87388",
+      "chainCode": "ES"
+    },
+    {
+      "propertyCode": "A3123",
+      "chainCode": "ES"
+    },
+    {
+      "propertyCode": "66598",
+      "chainCode": "ES"
+    },
+    {
+      "propertyCode": "77511",
+      "chainCode": "ES"
+    },
+    {
+      "propertyCode": "50877",
+      "chainCode": "ES"
+    },
+    {
+      "propertyCode": "46779",
+      "chainCode": "ES"
+    },
+    {
+      "propertyCode": "24388",
+      "chainCode": "ES"
+    },
+    {
+      "propertyCode": "C8258",
+      "chainCode": "HX"
+    },
+    {
+      "propertyCode": "84363",
+      "chainCode": "HX"
+    },
+    {
+      "propertyCode": "A6343",
+      "chainCode": "HX"
+    },
+    {
+      "propertyCode": "D9687",
+      "chainCode": "HX"
+    },
+    {
+      "propertyCode": "40951",
+      "chainCode": "HX"
+    },
+    {
+      "propertyCode": "E0192",
+      "chainCode": "HX"
+    },
+    {
+      "propertyCode": "C0235",
+      "chainCode": "HX"
+    },
+    {
+      "propertyCode": "B2926",
+      "chainCode": "HX"
+    },
+    {
+      "propertyCode": "C4312",
+      "chainCode": "HX"
+    },
+    {
+      "propertyCode": "B2495",
+      "chainCode": "HX"
+    },
+    {
+      "propertyCode": "13718",
+      "chainCode": "DT"
+    },
+    {
+      "propertyCode": "56374",
+      "chainCode": "DT"
+    },
+    {
+      "propertyCode": "89649",
+      "chainCode": "DT"
+    },
+    {
+      "propertyCode": "E0092",
+      "chainCode": "DT"
+    },
+    {
+      "propertyCode": "56170",
+      "chainCode": "DT"
+    },
+    {
+      "propertyCode": "G1614",
+      "chainCode": "DT"
+    },
+    {
+      "propertyCode": "A6655",
+      "chainCode": "DT"
+    },
+    {
+      "propertyCode": "C8977",
+      "chainCode": "DT"
+    },
+    {
+      "propertyCode": "43638",
+      "chainCode": "DT"
+    },
+    {
+      "propertyCode": "87859",
+      "chainCode": "BW"
+    },
+    {
+      "propertyCode": "E0731",
+      "chainCode": "BW"
+    },
+    {
+      "propertyCode": "67024",
+      "chainCode": "BW"
+    },
+    {
+      "propertyCode": "56790",
+      "chainCode": "BW"
+    },
+    {
+      "propertyCode": "12841",
+      "chainCode": "BW"
+    },
+    {
+      "propertyCode": "13291",
+      "chainCode": "BW"
+    },
+    {
+      "propertyCode": "A4508",
+      "chainCode": "BW"
+    },
+    {
+      "propertyCode": "27273",
+      "chainCode": "BW"
+    },
+    {
+      "propertyCode": "66258",
+      "chainCode": "BW"
+    },
+    {
+      "propertyCode": "71610",
+      "chainCode": "BW"
+    },
+    {
+      "propertyCode": "05377",
+      "chainCode": "UP"
+    },
+    {
+      "propertyCode": "E6545",
+      "chainCode": "UP"
+    },
+    {
+      "propertyCode": "H1850",
+      "chainCode": "UP"
+    },
+    {
+      "propertyCode": "C9951",
+      "chainCode": "UP"
+    },
+    {
+      "propertyCode": "H9800",
+      "chainCode": "UP"
+    },
+    {
+      "propertyCode": "G4083",
+      "chainCode": "UP"
+    },
+    {
+      "propertyCode": "96661",
+      "chainCode": "UP"
+    },
+    {
+      "propertyCode": "B8247",
+      "chainCode": "UP"
+    },
+    {
+      "propertyCode": "H1970",
+      "chainCode": "UP"
+    },
+    {
+      "propertyCode": "H2777",
+      "chainCode": "UP"
+    },
+    {
+      "propertyCode": "28071",
+      "chainCode": "HG"
+    },
+    {
+      "propertyCode": "53704",
+      "chainCode": "HG"
+    },
+    {
+      "propertyCode": "B4597",
+      "chainCode": "HG"
+    },
+    {
+      "propertyCode": "72242",
+      "chainCode": "HG"
+    },
+    {
+      "propertyCode": "29066",
+      "chainCode": "HG"
+    },
+    {
+      "propertyCode": "78126",
+      "chainCode": "HG"
+    },
+    {
+      "propertyCode": "33701",
+      "chainCode": "HG"
+    },
+    {
+      "propertyCode": "28817",
+      "chainCode": "HG"
+    },
+    {
+      "propertyCode": "B7905",
+      "chainCode": "HG"
+    },
+    {
+      "propertyCode": "79220",
+      "chainCode": "HG"
+    },
+    {
+      "propertyCode": "74394",
+      "chainCode": "PE"
+    },
+    {
+      "propertyCode": "21396",
+      "chainCode": "PE"
+    },
+    {
+      "propertyCode": "F4630",
+      "chainCode": "PE"
+    },
+    {
+      "propertyCode": "10082",
+      "chainCode": "PE"
+    },
+    {
+      "propertyCode": "08172",
+      "chainCode": "PE"
+    },
+    {
+      "propertyCode": "49193",
+      "chainCode": "PE"
+    },
+    {
+      "propertyCode": "40117",
+      "chainCode": "AK"
+    },
+    {
+      "propertyCode": "41555",
+      "chainCode": "AK"
+    },
+    {
+      "propertyCode": "78975",
+      "chainCode": "FP"
+    },
+    {
+      "propertyCode": "17929",
+      "chainCode": "SA"
+    },
+    {
+      "propertyCode": "00815",
+      "chainCode": "MC"
     }
   ]
 }

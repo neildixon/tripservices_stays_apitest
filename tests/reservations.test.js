@@ -1,36 +1,17 @@
-require('dotenv').config();
 const request = require('supertest');
-const fs = require('fs');
-const path = require('path');
 const app = require('../src/app');
 const { apiRequest } = require('../src/api');
-
-const statePath = path.join(__dirname, 'state.json');
+const { state, guestCounts, availabilityQuery } = require('./helpers');
 const payment = require('./fixtures/payment.json');
 
-function readState() {
-  try {
-    return JSON.parse(fs.readFileSync(statePath, 'utf8'));
-  } catch {
-    return {};
-  }
-}
-
-function saveState(data) {
-  const current = readState();
-  fs.writeFileSync(statePath, JSON.stringify({ ...current, ...data }, null, 2));
-}
-
-// Populated from state.json (seeded by tests/globalSetup.js) in beforeAll below
-let CHECK_IN = null;
-let CHECK_OUT = null;
+const { chainCode, propertyCode, checkIn, checkOut } = state;
 
 // Track PNRs created during tests for cleanup
 const createdReservations = [];
 
 async function cancelReservation(pnrLocator, supplierLocator) {
   try {
-    await apiRequest('put', `/hotel/book/reservations/${pnrLocator}/canceloffer?supplierLocator=${supplierLocator}`);
+    await apiRequest('put', `/hotel/book/reservations/${pnrLocator}/canceloffer`, undefined, { supplierLocator });
   } catch (e) {
     console.warn(`Cancel failed for ${pnrLocator}: ${e.response?.data?.ErrorResponse?.Result?.Error?.[0]?.Message || e.message}`);
   }
@@ -46,53 +27,51 @@ function extractLocators(reservationResponse) {
   };
 }
 
-// Get a fresh availability offer at the start of the suite
-let freshOffer = null;
-let freshOfferId = null;
-
-// PNR created in THIS run — null if create was skipped due to access group limitation
-let currentRunPnr = null;
-let currentRunSupplierLocator = null;
-
-beforeAll(async () => {
-  const { chainCode, propertyCode, checkIn, checkOut } = readState();
-  if (!chainCode || !propertyCode) throw new Error('No property in state.json — run search tests first');
-  CHECK_IN = checkIn;
-  CHECK_OUT = checkOut;
-
-  const body = {
-    CatalogOfferingsQueryRequest: {
-      '@type': 'CatalogOfferingsRequestHospitality',
-      CatalogOfferingsRequest: [
-        {
-          '@type': 'CatalogOfferingsRequestHospitality',
-          StayDates: { start: CHECK_IN, end: CHECK_OUT },
-          HotelSearchCriterion: {
-            '@type': 'HotelSearchCriterion',
-            PropertyRequest: [{ '@type': 'PropertyRequest', PropertyKey: { chainCode, propertyCode } }],
-            RoomStayCandidates: {
-              RoomStayCandidate: [
-                { GuestCounts: { '@type': 'GuestCounts', GuestCount: [{ '@type': 'GuestCount', count: 2, ageQualifyingCode: '10' }] } },
-              ],
-            },
-          },
-        },
-      ],
+function passiveReservation(guests, traveler, productExtras = {}) {
+  return {
+    ReservationDetail: {
+      '@type': 'ReservationDetail',
+      Offer: [{
+        '@type': 'Offer',
+        Product: [{
+          '@type': 'ProductHospitality',
+          PropertyKey: { chainCode, propertyCode },
+          bookingCode: 'A00A0K',
+          passiveBookingReasonCode: 'H',
+          guests,
+          DateRange: { start: checkIn, end: checkOut },
+          ...productExtras,
+          GuestCounts: guestCounts(guests),
+        }],
+      }],
+      Traveler: [{ '@type': 'Traveler', PersonName: { '@type': 'PersonNameDetail', ...traveler } }],
+      FormOfPayment: payment.FormOfPayment,
     },
   };
+}
 
-  const res = await apiRequest('post', '/hotel/availability/catalogofferingshospitality', body);
-  const offers = res.data.CatalogOfferingsHospitalityResponse?.CatalogOfferings?.CatalogOffering;
+// Fresh availability offer fetched at the start of the suite
+let freshOffer = null;
+
+// Reservation created by the reference-payload test, used by retrieve/modify/add passive/cancel
+let pnr = null;
+let supplierLocator = null;
+
+// Set only if the passive create succeeds (trial accounts reject synthetic confirmation numbers)
+let passivePnr = null;
+
+beforeAll(async () => {
+  const res = await request(app).post('/availability').send(availabilityQuery(state));
+  const offers = res.body.CatalogOfferingsHospitalityResponse?.CatalogOfferings?.CatalogOffering;
   if (!offers?.length) throw new Error('No availability offers returned');
   freshOffer = offers[0];
-  freshOfferId = freshOffer.id;
-}, 30000);
+});
 
 afterAll(async () => {
-  for (const { pnrLocator, supplierLocator } of createdReservations) {
-    await cancelReservation(pnrLocator, supplierLocator);
+  for (const locators of createdReservations) {
+    await cancelReservation(locators.pnrLocator, locators.supplierLocator);
   }
-}, 60000);
+});
 
 describe('Hotel Reservations', () => {
   test('create reservation — reference payload', async () => {
@@ -105,46 +84,34 @@ describe('Hotel Reservations', () => {
           FormOfPayment: payment.FormOfPayment,
           BuildFromCatalogOfferingHospitality: {
             '@type': 'BuildFromCatalogOfferingHospitality',
-            CatalogOfferingIdentifier: { value: freshOfferId },
+            CatalogOfferingIdentifier: { value: freshOffer.id },
           },
         },
       },
     };
 
     const res = await request(app).post('/reservations/build').send(body);
-
-    if (![200, 201].includes(res.status)) {
-      const err = res.body.ErrorResponse?.Result?.Error?.[0];
-      console.log(`Reservation create skipped — access group limitation (${res.status}, code ${err?.SourceCode}): ${err?.Message}`);
-      return;
-    }
+    expect(res.body.ErrorResponse).toBeUndefined();
+    expect([200, 201]).toContain(res.status);
 
     const locators = extractLocators(res.body.ReservationResponse);
     expect(locators.pnrLocator).toBeTruthy();
     expect(locators.supplierLocator).toBeTruthy();
 
     createdReservations.push(locators);
-    currentRunPnr = locators.pnrLocator;
-    currentRunSupplierLocator = locators.supplierLocator;
-    saveState({ reservationPnr: locators.pnrLocator, reservationSupplierLocator: locators.supplierLocator });
+    ({ pnrLocator: pnr, supplierLocator } = locators);
   });
 
   test('retrieve reservation', async () => {
-    if (!currentRunPnr) {
-      console.log('No reservation created in this run — skipping retrieve');
-      return;
-    }
+    expect(pnr).toBeTruthy();
 
-    const res = await request(app).get(`/reservations/${currentRunPnr}?identifierType=Locator`);
+    const res = await request(app).get(`/reservations/${pnr}`).query({ identifierType: 'Locator' });
     expect(res.status).toBe(200);
     expect(res.body.ReservationResponse?.Reservation).toBeTruthy();
   });
 
   test('modify reservation', async () => {
-    if (!currentRunPnr) {
-      console.log('No reservation created in this run — skipping modify');
-      return;
-    }
+    expect(pnr).toBeTruthy();
 
     const body = {
       ReservationDetail: {
@@ -160,13 +127,12 @@ describe('Hotel Reservations', () => {
       },
     };
 
-    const res = await request(app).put(`/reservations/${currentRunPnr}`).send(body);
+    const res = await request(app).put(`/reservations/${pnr}`).send(body);
     expect([200, 201]).toContain(res.status);
     expect(res.body.ReservationResponse?.Reservation).toBeTruthy();
   });
 
   test('create reservation — full payload', async () => {
-    const { chainCode, propertyCode } = readState();
     const bookingCode = freshOffer.ProductOptions?.[0]?.Product?.[0]?.bookingCode;
 
     const body = {
@@ -183,11 +149,8 @@ describe('Hotel Reservations', () => {
                 PropertyKey: { chainCode, propertyCode },
                 bookingCode,
                 guests: 2,
-                DateRange: { start: CHECK_IN, end: CHECK_OUT },
-                GuestCounts: {
-                  '@type': 'GuestCounts',
-                  GuestCount: [{ '@type': 'GuestCount', count: 2, ageQualifyingCode: '10' }],
-                },
+                DateRange: { start: checkIn, end: checkOut },
+                GuestCounts: guestCounts(2),
               },
             ],
           },
@@ -198,12 +161,8 @@ describe('Hotel Reservations', () => {
     };
 
     const res = await request(app).post('/reservations').send(body);
-
-    if (![200, 201].includes(res.status)) {
-      const err = res.body.ErrorResponse?.Result?.Error?.[0];
-      console.log(`Reservation create (full) skipped — access group limitation (${res.status}, code ${err?.SourceCode}): ${err?.Message}`);
-      return;
-    }
+    expect(res.body.ErrorResponse).toBeUndefined();
+    expect([200, 201]).toContain(res.status);
 
     const locators = extractLocators(res.body.ReservationResponse);
     expect(locators.pnrLocator).toBeTruthy();
@@ -213,35 +172,7 @@ describe('Hotel Reservations', () => {
   });
 
   test('create passive reservation', async () => {
-    const { chainCode, propertyCode } = readState();
-
-    const body = {
-      ReservationDetail: {
-        '@type': 'ReservationDetail',
-        Offer: [
-          {
-            '@type': 'Offer',
-            Product: [
-              {
-                '@type': 'ProductHospitality',
-                PropertyKey: { chainCode, propertyCode },
-                bookingCode: 'A00A0K',
-                passiveBookingReasonCode: 'H',
-                guests: 2,
-                DateRange: { start: CHECK_IN, end: CHECK_OUT },
-                GuestCounts: {
-                  '@type': 'GuestCounts',
-                  GuestCount: [{ '@type': 'GuestCount', count: 2, ageQualifyingCode: '10' }],
-                },
-              },
-            ],
-          },
-        ],
-        Traveler: [{ '@type': 'Traveler', PersonName: { '@type': 'PersonNameDetail', Given: 'Jane', Surname: 'Smith' } }],
-        FormOfPayment: payment.FormOfPayment,
-      },
-    };
-
+    const body = passiveReservation(2, { Given: 'Jane', Surname: 'Smith' });
     const res = await request(app).post('/reservations/passive').send(body);
 
     // Passive segments require a real hotel confirmation number validated by the GDS.
@@ -251,55 +182,25 @@ describe('Hotel Reservations', () => {
     if (res.status === 400) {
       const errCode = res.body.ErrorResponse?.Result?.Error?.[0]?.SourceCode;
       // 13011 = CONFIRMATION NUMBER IS INVALID (trial account limitation)
-      expect(['13011']).toContain(errCode);
+      expect(errCode).toBe('13011');
       console.log('Passive reservation: trial account limitation — GDS requires a real hotel confirmation number');
       return;
     }
 
     expect(res.body.ReservationResponse?.Reservation).toBeTruthy();
-    const locators = extractLocators(res.body.ReservationResponse);
-    if (locators.pnrLocator) saveState({ passiveReservationPnr: locators.pnrLocator });
+    passivePnr = extractLocators(res.body.ReservationResponse).pnrLocator;
   });
 
   test('add passive reservation to existing booking', async () => {
-    if (!currentRunPnr) {
-      console.log('No reservation created in this run — skipping add passive');
-      return;
-    }
-    const { chainCode, propertyCode } = readState();
+    expect(pnr).toBeTruthy();
 
-    const body = {
-      ReservationDetail: {
-        '@type': 'ReservationDetail',
-        Offer: [
-          {
-            '@type': 'Offer',
-            Product: [
-              {
-                '@type': 'ProductHospitality',
-                PropertyKey: { chainCode, propertyCode },
-                bookingCode: 'A00A0K',
-                passiveBookingReasonCode: 'H',
-                guests: 1,
-                DateRange: { start: CHECK_IN, end: CHECK_OUT },
-                GuestCounts: {
-                  '@type': 'GuestCounts',
-                  GuestCount: [{ '@type': 'GuestCount', count: 1, ageQualifyingCode: '10' }],
-                },
-              },
-            ],
-          },
-        ],
-        Traveler: [{ '@type': 'Traveler', PersonName: { '@type': 'PersonNameDetail', Given: 'Bob', Surname: 'Jones' } }],
-        FormOfPayment: payment.FormOfPayment,
-      },
-    };
+    const body = passiveReservation(1, { Given: 'Bob', Surname: 'Jones' });
+    const res = await request(app).put(`/reservations/${pnr}/passive`).send(body);
 
-    const res = await request(app).put(`/reservations/${currentRunPnr}/passive`).send(body);
     expect([200, 201, 400]).toContain(res.status);
     if (res.status === 400) {
       const errCode = res.body.ErrorResponse?.Result?.Error?.[0]?.SourceCode;
-      expect(['13011']).toContain(errCode);
+      expect(errCode).toBe('13011');
       console.log('Add passive: trial account limitation — GDS requires a real hotel confirmation number');
       return;
     }
@@ -307,53 +208,21 @@ describe('Hotel Reservations', () => {
   });
 
   test('modify passive reservation', async () => {
-    const { passiveReservationPnr, chainCode, propertyCode } = readState();
-    if (!passiveReservationPnr) {
-      console.log('No passive reservation PNR in state — skipping (passive creation not supported on trial account)');
+    if (!passivePnr) {
+      console.log('No passive reservation created — skipping (passive creation not supported on trial account)');
       return;
     }
 
-    const body = {
-      ReservationDetail: {
-        '@type': 'ReservationDetail',
-        Offer: [
-          {
-            '@type': 'Offer',
-            Product: [
-              {
-                '@type': 'ProductHospitality',
-                PropertyKey: { chainCode, propertyCode },
-                bookingCode: 'A00A0K',
-                passiveBookingReasonCode: 'H',
-                guests: 2,
-                DateRange: { start: CHECK_IN, end: CHECK_OUT },
-                SpecialInstruction: 'Non-smoking room preferred',
-                GuestCounts: {
-                  '@type': 'GuestCounts',
-                  GuestCount: [{ '@type': 'GuestCount', count: 2, ageQualifyingCode: '10' }],
-                },
-              },
-            ],
-          },
-        ],
-        Traveler: [{ '@type': 'Traveler', PersonName: { '@type': 'PersonNameDetail', Given: 'Jane', Surname: 'Smith' } }],
-        FormOfPayment: payment.FormOfPayment,
-      },
-    };
-
-    const res = await request(app).put(`/reservations/${passiveReservationPnr}/passiveupdate`).send(body);
+    const body = passiveReservation(2, { Given: 'Jane', Surname: 'Smith' }, { SpecialInstruction: 'Non-smoking room preferred' });
+    const res = await request(app).put(`/reservations/${passivePnr}/passiveupdate`).send(body);
     expect([200, 201]).toContain(res.status);
     expect(res.body.ReservationResponse?.Reservation).toBeTruthy();
   });
 
   test('cancel reservation', async () => {
-    if (!currentRunPnr) {
-      console.log('No reservation created in this run — skipping cancel');
-      return;
-    }
+    expect(pnr).toBeTruthy();
 
-    const res = await request(app)
-      .put(`/reservations/${currentRunPnr}/cancel?supplierLocator=${currentRunSupplierLocator}`);
+    const res = await request(app).put(`/reservations/${pnr}/cancel`).query({ supplierLocator });
     expect([200, 201]).toContain(res.status);
 
     const receipts = res.body.ReservationResponse?.Reservation?.Receipt || [];
@@ -364,7 +233,7 @@ describe('Hotel Reservations', () => {
     expect(cancelled).toBe(true);
 
     // Remove from cleanup list since already cancelled
-    const idx = createdReservations.findIndex(r => r.pnrLocator === currentRunPnr);
+    const idx = createdReservations.findIndex(r => r.pnrLocator === pnr);
     if (idx !== -1) createdReservations.splice(idx, 1);
-  }, 30000);
+  });
 });

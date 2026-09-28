@@ -5,8 +5,8 @@
   "main": "src/app.js",
   "scripts": {
     "test": "node scripts/run-tests.js",
-    "test:auth": "jest tests/auth.test.js --runInBand --testTimeout=30000",
-    "test:suite": "jest --runInBand --testTimeout=30000"
+    "test:auth": "jest tests/auth.test.js",
+    "test:suite": "jest --runInBand"
   },
   "keywords": [],
   "author": "",

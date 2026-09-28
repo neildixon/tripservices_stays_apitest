@@ -1,62 +1,13 @@
-require('dotenv').config();
 const request = require('supertest');
-const fs = require('fs');
-const path = require('path');
 const app = require('../src/app');
+const { state, availabilityQuery } = require('./helpers');
 
-const statePath = path.join(__dirname, 'state.json');
-
-function readState() {
-  try {
-    return JSON.parse(fs.readFileSync(statePath, 'utf8'));
-  } catch {
-    return {};
-  }
-}
-
-function saveState(data) {
-  const current = readState();
-  fs.writeFileSync(statePath, JSON.stringify({ ...current, ...data }, null, 2));
-}
+// Set by the availability query when results span more than one page
+let paginationId = null;
 
 describe('Hotel Availability', () => {
-  test('availability returns room/rate options and persists offerId', async () => {
-    const { chainCode, propertyCode, checkIn, checkOut } = readState();
-    expect(chainCode).toBeTruthy();
-    expect(propertyCode).toBeTruthy();
-
-    const body = {
-      CatalogOfferingsQueryRequest: {
-        '@type': 'CatalogOfferingsRequestHospitality',
-        CatalogOfferingsRequest: [
-          {
-            '@type': 'CatalogOfferingsRequestHospitality',
-            StayDates: { start: checkIn, end: checkOut },
-            HotelSearchCriterion: {
-              '@type': 'HotelSearchCriterion',
-              PropertyRequest: [
-                {
-                  '@type': 'PropertyRequest',
-                  PropertyKey: { chainCode, propertyCode },
-                },
-              ],
-              RoomStayCandidates: {
-                RoomStayCandidate: [
-                  {
-                    GuestCounts: {
-                      '@type': 'GuestCounts',
-                      GuestCount: [{ '@type': 'GuestCount', count: 2, ageQualifyingCode: '10' }],
-                    },
-                  },
-                ],
-              },
-            },
-          },
-        ],
-      },
-    };
-
-    const res = await request(app).post('/availability').send(body);
+  test('availability returns room/rate options', async () => {
+    const res = await request(app).post('/availability').send(availabilityQuery(state));
     expect(res.status).toBe(200);
 
     const offerings = res.body.CatalogOfferingsHospitalityResponse?.CatalogOfferings;
@@ -65,24 +16,21 @@ describe('Hotel Availability', () => {
     const offers = offerings.CatalogOffering;
     expect(Array.isArray(offers)).toBe(true);
     expect(offers.length).toBeGreaterThan(0);
+    expect(offers[0].id).toBeTruthy();
 
-    const offerId = offers[0].id;
-    expect(offerId).toBeTruthy();
-
-    saveState({ offerId, offer: offers[0] });
-
-    const availabilityPaginationId = offerings.Identifier?.value;
-    if (availabilityPaginationId) saveState({ availabilityPaginationId });
+    // A pagination identifier is returned only when results span multiple pages
+    paginationId = offerings.Identifier?.value;
+    expect(Boolean(paginationId)).toBe(offerings.numberOfPages > 1);
   });
 
   test('availability pagination returns additional results', async () => {
-    const { availabilityPaginationId } = readState();
-    if (!availabilityPaginationId) {
-      console.log('No availability pagination identifier — fewer than 100 rates returned');
+    if (!paginationId) {
+      // Pre-production returns all rates for up to 10 properties in a single page
+      console.log('Availability returned a single page — pagination endpoint not exercised');
       return;
     }
 
-    const res = await request(app).get(`/availability/page/${availabilityPaginationId}?pageNumber=2`);
+    const res = await request(app).get(`/availability/page/${paginationId}`).query({ pageNumber: 2 });
     expect(res.status).toBe(200);
 
     const offers = res.body.CatalogOfferingsHospitalityResponse?.CatalogOfferings?.CatalogOffering;

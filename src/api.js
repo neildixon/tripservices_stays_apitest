@@ -1,8 +1,7 @@
-require('dotenv').config();
 const axios = require('axios');
 const { getToken } = require('./auth');
 
-async function apiRequest(method, path, data) {
+async function apiRequest(method, path, data, params) {
   const token = await getToken();
   return axios({
     method,
@@ -14,6 +13,7 @@ async function apiRequest(method, path, data) {
       'Accept-Encoding': 'gzip, deflate',
     },
     data,
+    params,
   });
 }
 

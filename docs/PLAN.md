@@ -209,6 +209,56 @@ Success criteria:
 
 ---
 
+## Part 8: Codebase Review Improvements
+
+Goal: Apply the findings from the codebase review so the suite runs in Docker as required, cannot pass without exercising the endpoints, and carries less duplicated code. Running the tests locally with `npm test` must keep working unchanged.
+
+Workflow context:
+- Today `npm test` runs Jest on the host; the container only starts `node src/app.js`, which the tests never call. The README claim that tests run "via docker compose exec" is incorrect.
+- There is no `.dockerignore`, so `COPY . .` bakes `.env` and the host `node_modules` into the image.
+- Reservation and pagination tests return early (pass) on unexpected responses, so a broken flow can report green.
+- Express 5 forwards rejected promises from async handlers to the error middleware, making per-route `try/catch` redundant.
+- Most keys written to `state.json` during a run are never read by another suite.
+
+Checklist:
+
+Docker and local execution
+- [x] Add `.dockerignore` excluding `.env`, `node_modules`, `.git`, `tests/state.json`
+- [x] `scripts/start.sh` builds the image and runs the suite in the container (`docker compose run --rm app npm test`); credentials still come from `env_file`
+- [x] `scripts/stop.sh` tears down containers (`docker compose down`)
+- [x] Keep `npm test` as the local (non-Docker) entry point, unchanged in behaviour
+- [x] Correct the README "Running the tests" section for both local and Docker usage
+
+Test validity
+- [x] Reservation create tests (reference and full payload) fail on any error response. No access-group-specific error code was observed (the only configured group books successfully), so none is accepted. Dependent tests (retrieve, modify, add passive, cancel) now fail instead of skipping when create fails
+- [x] Pagination tests: search (NYC, 25 miles) returns an `Identifier`, so its presence is now required. Availability was probed against pre-production: 1 property returned 48 offers and 10 properties (the API maximum) returned 494, both with `numberOfPages: 1` and no `Identifier`. The availability test now asserts `Identifier` is present exactly when `numberOfPages > 1`; the pagination test logs and returns when there is a single page
+- [x] `auth.test.js`: spy on `axios.post` and assert the token endpoint is called exactly once across two `getToken()` calls
+
+Simplification
+- [x] Remove `try/catch` + `next(err)` from all route handlers (Express 5 native async error handling)
+- [x] Forward upstream status codes consistently across routes; use `URLSearchParams` for query strings (`/search/details`, pagination routes)
+- [x] Create `tests/helpers.js` with `readState` and shared request-body builders (availability query, guest counts); remove the copies from each test file
+- [x] Stop persisting unused keys (`offerId`, `offer`, `reservationPnr`, `reservationSupplierLocator`); keep file-local values (`paginationId`, `availabilityPaginationId`, `passiveReservationPnr`) in module variables so `state.json` holds only the `globalSetup` seed
+- [x] Add `tests/state.json` to `.gitignore` and remove it from the index
+- [x] Load `dotenv` once (`src/app.js`, `scripts/run-tests.js`) with `quiet: true`; remove the other `config()` calls
+- [x] Set the 30s timeout in one place (Jest config); remove CLI flags and per-test overrides
+- [x] Remove stale guards/messages (`rules.test.js` early return, "run search tests first")
+- [x] Sort access-group keys numerically in `scripts/run-tests.js` so `_10` follows `_9`
+- [x] `globalSetup.js`: fail with a clear message if `availability.json` `checkIn` is in the past
+
+Tests:
+- Run `npm test` locally; all suites pass.
+- Run `./scripts/start.sh` (not yet verified — Docker is not installed on the development machine); the same suites pass inside the container, and `docker compose run --rm app ls -a` shows no `.env` in the image.
+- Temporarily break a reservation request (e.g. invalid offer ID) and confirm the create test fails rather than skips.
+- Verified locally: `npm test` 18/18 passing. With a bogus offer ID, the reference create and its 4 dependent tests failed with the API error shown in the output.
+
+Success criteria:
+- Tests run and pass both locally (`npm test`) and in Docker (`./scripts/start.sh`).
+- No credentials in the Docker image; `state.json` untracked.
+- No test passes by returning early on an unexpected API response.
+
+---
+
 ## Approval
 
 Before any changes beyond planning and documentation are made, the agent will wait for explicit user approval. To proceed with Part 2, reply with one of:
